@@ -1,0 +1,2204 @@
+
+==================== T1: send sample.bin raw 0.1 0 0 0 ====================
+[LOSS] Seq #9 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #22 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #26 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #32 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #34 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #36 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #59 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #61 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #63 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #81 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #100 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #143 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #144 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #146 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #148 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #150 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #164 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #166 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #171 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #173 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #178 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #186 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #193 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #213 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #219 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #232 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #234 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #247 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #291 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #295 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #300 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #308 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #327 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #328 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #358 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #380 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #395 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #401 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #413 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #419 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #443 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #453 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #456 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #472 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #477 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #485 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #499 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #502 dropped by channel (raw UDP: no retransmission)
+[LOSS] Seq #512 dropped by channel (raw UDP: no retransmission)
+Mode            : raw
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 512 (Retransmissions: 0, FastRtx: 0, Timeouts: 0)
+Completion Time : 0.02 s
+Throughput      : 21390.83 KiB/s | Goodput: 19343.66 KiB/s
+Final EstRTT    : - | Final RTO: -
+Integrity       : MISMATCH
+
+==================== T2: send sample.bin gbn 0 0 0 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : gbn
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 512 (Retransmissions: 0, FastRtx: 0, Timeouts: 0)
+Completion Time : 0.03 s
+Throughput      : 17998.50 KiB/s | Goodput: 17998.50 KiB/s
+Final EstRTT    : 0.5 ms | Final RTO: 25.0 ms
+Integrity       : MATCH
+
+==================== T3: send sample.bin stop_and_wait 0.1 0 10 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[LOSS] Seq #21 dropped by channel
+[TIMEOUT] Seq #21 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #21
+[ACK] Seq #21 confirmed
+[LOSS] Seq #22 dropped by channel
+[TIMEOUT] Seq #22 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #22
+[TIMEOUT] Seq #22 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #22
+[ACK] Seq #22 confirmed
+[LOSS] Seq #34 dropped by channel
+[TIMEOUT] Seq #34 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #34
+[ACK] Seq #34 confirmed
+[LOSS] Seq #41 dropped by channel
+[TIMEOUT] Seq #41 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #41
+[ACK] Seq #41 confirmed
+[LOSS] Seq #45 dropped by channel
+[TIMEOUT] Seq #45 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #45
+[ACK] Seq #45 confirmed
+[LOSS] Seq #68 dropped by channel
+[TIMEOUT] Seq #68 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #68
+[ACK] Seq #68 confirmed
+[LOSS] Seq #75 dropped by channel
+[TIMEOUT] Seq #75 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #75
+[LOSS] Seq #75 dropped by channel
+[TIMEOUT] Seq #75 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #75
+[ACK] Seq #75 confirmed
+[LOSS] Seq #80 dropped by channel
+[TIMEOUT] Seq #80 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #80
+[ACK] Seq #80 confirmed
+[LOSS] Seq #84 dropped by channel
+[TIMEOUT] Seq #84 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #84
+[ACK] Seq #84 confirmed
+[LOSS] Seq #92 dropped by channel
+[TIMEOUT] Seq #92 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #92
+[ACK] Seq #92 confirmed
+[LOSS] Seq #114 dropped by channel
+[TIMEOUT] Seq #114 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #114
+[ACK] Seq #114 confirmed
+[LOSS] Seq #121 dropped by channel
+[TIMEOUT] Seq #121 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #121
+[ACK] Seq #121 confirmed
+[TIMEOUT] Seq #124 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #124
+[ACK] Seq #124 confirmed
+[LOSS] Seq #131 dropped by channel
+[TIMEOUT] Seq #131 (RTO = 25.1 ms) -> [RETRANSMIT] Seq #131
+[ACK] Seq #131 confirmed
+[LOSS] Seq #160 dropped by channel
+[TIMEOUT] Seq #160 (RTO = 25.7 ms) -> [RETRANSMIT] Seq #160
+[ACK] Seq #160 confirmed
+[LOSS] Seq #166 dropped by channel
+[TIMEOUT] Seq #166 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #166
+[ACK] Seq #166 confirmed
+[LOSS] Seq #167 dropped by channel
+[TIMEOUT] Seq #167 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #167
+[ACK] Seq #167 confirmed
+[LOSS] Seq #169 dropped by channel
+[TIMEOUT] Seq #169 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #169
+[ACK] Seq #169 confirmed
+[LOSS] Seq #177 dropped by channel
+[TIMEOUT] Seq #177 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #177
+[ACK] Seq #177 confirmed
+[LOSS] Seq #178 dropped by channel
+[TIMEOUT] Seq #178 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #178
+[ACK] Seq #178 confirmed
+[LOSS] Seq #182 dropped by channel
+[TIMEOUT] Seq #182 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #182
+[ACK] Seq #182 confirmed
+[LOSS] Seq #184 dropped by channel
+[TIMEOUT] Seq #184 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #184
+[ACK] Seq #184 confirmed
+[LOSS] Seq #189 dropped by channel
+[TIMEOUT] Seq #189 (RTO = 25.6 ms) -> [RETRANSMIT] Seq #189
+[ACK] Seq #189 confirmed
+[LOSS] Seq #198 dropped by channel
+[TIMEOUT] Seq #198 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #198
+[ACK] Seq #198 confirmed
+[LOSS] Seq #200 dropped by channel
+[TIMEOUT] Seq #200 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #200
+[ACK] Seq #200 confirmed
+[LOSS] Seq #201 dropped by channel
+[TIMEOUT] Seq #201 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #201
+[ACK] Seq #201 confirmed
+[LOSS] Seq #206 dropped by channel
+[TIMEOUT] Seq #206 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #206
+[ACK] Seq #206 confirmed
+[LOSS] Seq #225 dropped by channel
+[TIMEOUT] Seq #225 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #225
+[LOSS] Seq #225 dropped by channel
+[TIMEOUT] Seq #225 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #225
+[ACK] Seq #225 confirmed
+[LOSS] Seq #227 dropped by channel
+[TIMEOUT] Seq #227 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #227
+[ACK] Seq #227 confirmed
+[TIMEOUT] Seq #228 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #228
+[ACK] Seq #228 confirmed
+[LOSS] Seq #243 dropped by channel
+[TIMEOUT] Seq #243 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #243
+[ACK] Seq #243 confirmed
+[LOSS] Seq #253 dropped by channel
+[TIMEOUT] Seq #253 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #253
+[ACK] Seq #253 confirmed
+[LOSS] Seq #260 dropped by channel
+[TIMEOUT] Seq #260 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #260
+[ACK] Seq #260 confirmed
+[LOSS] Seq #287 dropped by channel
+[TIMEOUT] Seq #287 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #287
+[ACK] Seq #287 confirmed
+[TIMEOUT] Seq #301 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #301
+[ACK] Seq #301 confirmed
+[TIMEOUT] Seq #302 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #302
+[ACK] Seq #302 confirmed
+[TIMEOUT] Seq #303 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #303
+[ACK] Seq #303 confirmed
+[TIMEOUT] Seq #304 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #304
+[ACK] Seq #304 confirmed
+[LOSS] Seq #306 dropped by channel
+[TIMEOUT] Seq #306 (RTO = 25.2 ms) -> [RETRANSMIT] Seq #306
+[ACK] Seq #306 confirmed
+[LOSS] Seq #309 dropped by channel
+[TIMEOUT] Seq #309 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #309
+[ACK] Seq #309 confirmed
+[LOSS] Seq #312 dropped by channel
+[TIMEOUT] Seq #312 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #312
+[ACK] Seq #312 confirmed
+[LOSS] Seq #332 dropped by channel
+[TIMEOUT] Seq #332 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #332
+[ACK] Seq #332 confirmed
+[TIMEOUT] Seq #336 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #336
+[ACK] Seq #336 confirmed
+[LOSS] Seq #337 dropped by channel
+[TIMEOUT] Seq #337 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #337
+[ACK] Seq #337 confirmed
+[LOSS] Seq #346 dropped by channel
+[TIMEOUT] Seq #346 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #346
+[ACK] Seq #346 confirmed
+[LOSS] Seq #369 dropped by channel
+[TIMEOUT] Seq #369 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #369
+[ACK] Seq #369 confirmed
+[LOSS] Seq #379 dropped by channel
+[TIMEOUT] Seq #379 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #379
+[ACK] Seq #379 confirmed
+[TIMEOUT] Seq #389 (RTO = 25.4 ms) -> [RETRANSMIT] Seq #389
+[ACK] Seq #389 confirmed
+[LOSS] Seq #390 dropped by channel
+[TIMEOUT] Seq #390 (RTO = 25.4 ms) -> [RETRANSMIT] Seq #390
+[ACK] Seq #390 confirmed
+[LOSS] Seq #394 dropped by channel
+[TIMEOUT] Seq #394 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #394
+[ACK] Seq #394 confirmed
+[LOSS] Seq #407 dropped by channel
+[TIMEOUT] Seq #407 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #407
+[ACK] Seq #407 confirmed
+[LOSS] Seq #421 dropped by channel
+[TIMEOUT] Seq #421 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #421
+[ACK] Seq #421 confirmed
+[LOSS] Seq #424 dropped by channel
+[TIMEOUT] Seq #424 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #424
+[ACK] Seq #424 confirmed
+[TIMEOUT] Seq #429 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #429
+[LOSS] Seq #429 dropped by channel
+[ACK] Seq #429 confirmed
+[TIMEOUT] Seq #430 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #430
+[LOSS] Seq #430 dropped by channel
+[ACK] Seq #430 confirmed
+[TIMEOUT] Seq #431 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #431
+[LOSS] Seq #431 dropped by channel
+[ACK] Seq #431 confirmed
+[TIMEOUT] Seq #434 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #434
+[ACK] Seq #434 confirmed
+[TIMEOUT] Seq #435 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #435
+[ACK] Seq #435 confirmed
+[LOSS] Seq #452 dropped by channel
+[TIMEOUT] Seq #452 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #452
+[ACK] Seq #452 confirmed
+[TIMEOUT] Seq #455 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #455
+[ACK] Seq #455 confirmed
+[TIMEOUT] Seq #456 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #456
+[ACK] Seq #456 confirmed
+[TIMEOUT] Seq #457 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #457
+[ACK] Seq #457 confirmed
+[LOSS] Seq #458 dropped by channel
+[TIMEOUT] Seq #458 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #458
+[LOSS] Seq #458 dropped by channel
+[TIMEOUT] Seq #458 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #458
+[ACK] Seq #458 confirmed
+[LOSS] Seq #461 dropped by channel
+[TIMEOUT] Seq #461 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #461
+[LOSS] Seq #461 dropped by channel
+[TIMEOUT] Seq #461 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #461
+[ACK] Seq #461 confirmed
+[TIMEOUT] Seq #465 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #465
+[LOSS] Seq #465 dropped by channel
+[ACK] Seq #465 confirmed
+[TIMEOUT] Seq #466 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #466
+[ACK] Seq #466 confirmed
+[TIMEOUT] Seq #472 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #472
+[ACK] Seq #472 confirmed
+[TIMEOUT] Seq #479 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #479
+[ACK] Seq #479 confirmed
+[LOSS] Seq #488 dropped by channel
+[TIMEOUT] Seq #488 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #488
+[ACK] Seq #488 confirmed
+[LOSS] Seq #490 dropped by channel
+[TIMEOUT] Seq #490 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #490
+[ACK] Seq #490 confirmed
+[LOSS] Seq #506 dropped by channel
+[TIMEOUT] Seq #506 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #506
+[ACK] Seq #506 confirmed
+[LOSS] Seq #512 dropped by channel
+[TIMEOUT] Seq #512 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #512
+[ACK] Seq #512 confirmed
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : stop_and_wait
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 589 (Retransmissions: 77, FastRtx: 0, Timeouts: 77)
+Completion Time : 12.48 s
+Throughput      : 46.08 KiB/s | Goodput: 40.06 KiB/s
+Final EstRTT    : 21.2 ms | Final RTO: 25.0 ms
+Integrity       : MATCH
+
+==================== T4: send sample.bin stop_and_wait 0 0.1 10 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[TIMEOUT] Seq #8 (RTO = 30.7 ms) -> [RETRANSMIT] Seq #8
+[ACK] Seq #8 confirmed
+[TIMEOUT] Seq #10 (RTO = 31.7 ms) -> [RETRANSMIT] Seq #10
+[ACK] Seq #10 confirmed
+[TIMEOUT] Seq #11 (RTO = 31.7 ms) -> [RETRANSMIT] Seq #11
+[ACK] Seq #11 confirmed
+[CORRUPT] Seq #15 bit flipped by channel
+[TIMEOUT] Seq #15 (RTO = 27.1 ms) -> [RETRANSMIT] Seq #15
+[ACK] Seq #15 confirmed
+[CORRUPT] Seq #17 bit flipped by channel
+[TIMEOUT] Seq #17 (RTO = 31.5 ms) -> [RETRANSMIT] Seq #17
+[ACK] Seq #17 confirmed
+[CORRUPT] Seq #25 bit flipped by channel
+[TIMEOUT] Seq #25 (RTO = 25.6 ms) -> [RETRANSMIT] Seq #25
+[ACK] Seq #25 confirmed
+[CORRUPT] Seq #27 bit flipped by channel
+[TIMEOUT] Seq #27 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #27
+[ACK] Seq #27 confirmed
+[TIMEOUT] Seq #32 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #32
+[ACK] Seq #32 confirmed
+[CORRUPT] Seq #39 bit flipped by channel
+[TIMEOUT] Seq #39 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #39
+[ACK] Seq #39 confirmed
+[TIMEOUT] Seq #44 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #44
+[ACK] Seq #44 confirmed
+[CORRUPT] Seq #55 bit flipped by channel
+[TIMEOUT] Seq #55 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #55
+[ACK] Seq #55 confirmed
+[TIMEOUT] Seq #58 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #58
+[ACK] Seq #58 confirmed
+[CORRUPT] Seq #59 bit flipped by channel
+[TIMEOUT] Seq #59 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #59
+[ACK] Seq #59 confirmed
+[TIMEOUT] Seq #66 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #66
+[ACK] Seq #66 confirmed
+[CORRUPT] Seq #71 bit flipped by channel
+[TIMEOUT] Seq #71 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #71
+[ACK] Seq #71 confirmed
+[CORRUPT] Seq #72 bit flipped by channel
+[TIMEOUT] Seq #72 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #72
+[CORRUPT] Seq #72 bit flipped by channel
+[TIMEOUT] Seq #72 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #72
+[ACK] Seq #72 confirmed
+[CORRUPT] Seq #76 bit flipped by channel
+[TIMEOUT] Seq #76 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #76
+[CORRUPT] Seq #76 bit flipped by channel
+[TIMEOUT] Seq #76 (RTO = 26.2 ms) -> [RETRANSMIT] Seq #76
+[ACK] Seq #76 confirmed
+[CORRUPT] Seq #85 bit flipped by channel
+[TIMEOUT] Seq #85 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #85
+[ACK] Seq #85 confirmed
+[CORRUPT] Seq #90 bit flipped by channel
+[TIMEOUT] Seq #90 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #90
+[ACK] Seq #90 confirmed
+[CORRUPT] Seq #103 bit flipped by channel
+[TIMEOUT] Seq #103 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #103
+[ACK] Seq #103 confirmed
+[TIMEOUT] Seq #108 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #108
+[ACK] Seq #108 confirmed
+[TIMEOUT] Seq #109 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #109
+[ACK] Seq #109 confirmed
+[TIMEOUT] Seq #110 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #110
+[CORRUPT] Seq #110 bit flipped by channel
+[ACK] Seq #110 confirmed
+[CORRUPT] Seq #125 bit flipped by channel
+[TIMEOUT] Seq #125 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #125
+[ACK] Seq #125 confirmed
+[TIMEOUT] Seq #131 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #131
+[ACK] Seq #131 confirmed
+[CORRUPT] Seq #143 bit flipped by channel
+[TIMEOUT] Seq #143 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #143
+[ACK] Seq #143 confirmed
+[CORRUPT] Seq #147 bit flipped by channel
+[TIMEOUT] Seq #147 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #147
+[ACK] Seq #147 confirmed
+[CORRUPT] Seq #157 bit flipped by channel
+[TIMEOUT] Seq #157 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #157
+[ACK] Seq #157 confirmed
+[CORRUPT] Seq #161 bit flipped by channel
+[TIMEOUT] Seq #161 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #161
+[ACK] Seq #161 confirmed
+[CORRUPT] Seq #181 bit flipped by channel
+[TIMEOUT] Seq #181 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #181
+[ACK] Seq #181 confirmed
+[CORRUPT] Seq #199 bit flipped by channel
+[TIMEOUT] Seq #199 (RTO = 29.1 ms) -> [RETRANSMIT] Seq #199
+[ACK] Seq #199 confirmed
+[CORRUPT] Seq #214 bit flipped by channel
+[TIMEOUT] Seq #214 (RTO = 30.6 ms) -> [RETRANSMIT] Seq #214
+[ACK] Seq #214 confirmed
+[CORRUPT] Seq #221 bit flipped by channel
+[TIMEOUT] Seq #221 (RTO = 36.7 ms) -> [RETRANSMIT] Seq #221
+[ACK] Seq #221 confirmed
+[CORRUPT] Seq #230 bit flipped by channel
+[TIMEOUT] Seq #230 (RTO = 34.2 ms) -> [RETRANSMIT] Seq #230
+[ACK] Seq #230 confirmed
+[CORRUPT] Seq #244 bit flipped by channel
+[TIMEOUT] Seq #244 (RTO = 26.4 ms) -> [RETRANSMIT] Seq #244
+[CORRUPT] Seq #244 bit flipped by channel
+[TIMEOUT] Seq #244 (RTO = 26.4 ms) -> [RETRANSMIT] Seq #244
+[ACK] Seq #244 confirmed
+[CORRUPT] Seq #245 bit flipped by channel
+[TIMEOUT] Seq #245 (RTO = 26.4 ms) -> [RETRANSMIT] Seq #245
+[ACK] Seq #245 confirmed
+[CORRUPT] Seq #261 bit flipped by channel
+[TIMEOUT] Seq #261 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #261
+[ACK] Seq #261 confirmed
+[CORRUPT] Seq #268 bit flipped by channel
+[TIMEOUT] Seq #268 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #268
+[ACK] Seq #268 confirmed
+[CORRUPT] Seq #271 bit flipped by channel
+[TIMEOUT] Seq #271 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #271
+[ACK] Seq #271 confirmed
+[TIMEOUT] Seq #273 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #273
+[CORRUPT] Seq #273 bit flipped by channel
+[ACK] Seq #273 confirmed
+[CORRUPT] Seq #275 bit flipped by channel
+[TIMEOUT] Seq #275 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #275
+[CORRUPT] Seq #275 bit flipped by channel
+[TIMEOUT] Seq #275 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #275
+[ACK] Seq #275 confirmed
+[CORRUPT] Seq #276 bit flipped by channel
+[TIMEOUT] Seq #276 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #276
+[ACK] Seq #276 confirmed
+[CORRUPT] Seq #279 bit flipped by channel
+[TIMEOUT] Seq #279 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #279
+[ACK] Seq #279 confirmed
+[CORRUPT] Seq #281 bit flipped by channel
+[TIMEOUT] Seq #281 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #281
+[CORRUPT] Seq #281 bit flipped by channel
+[TIMEOUT] Seq #281 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #281
+[ACK] Seq #281 confirmed
+[TIMEOUT] Seq #289 (RTO = 28.6 ms) -> [RETRANSMIT] Seq #289
+[ACK] Seq #289 confirmed
+[CORRUPT] Seq #295 bit flipped by channel
+[TIMEOUT] Seq #295 (RTO = 25.7 ms) -> [RETRANSMIT] Seq #295
+[ACK] Seq #295 confirmed
+[CORRUPT] Seq #298 bit flipped by channel
+[TIMEOUT] Seq #298 (RTO = 25.8 ms) -> [RETRANSMIT] Seq #298
+[ACK] Seq #298 confirmed
+[CORRUPT] Seq #299 bit flipped by channel
+[TIMEOUT] Seq #299 (RTO = 25.8 ms) -> [RETRANSMIT] Seq #299
+[TIMEOUT] Seq #299 (RTO = 25.8 ms) -> [RETRANSMIT] Seq #299
+[ACK] Seq #299 confirmed
+[TIMEOUT] Seq #312 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #312
+[ACK] Seq #312 confirmed
+[CORRUPT] Seq #313 bit flipped by channel
+[TIMEOUT] Seq #313 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #313
+[ACK] Seq #313 confirmed
+[CORRUPT] Seq #323 bit flipped by channel
+[TIMEOUT] Seq #323 (RTO = 25.4 ms) -> [RETRANSMIT] Seq #323
+[ACK] Seq #323 confirmed
+[CORRUPT] Seq #324 bit flipped by channel
+[TIMEOUT] Seq #324 (RTO = 25.4 ms) -> [RETRANSMIT] Seq #324
+[CORRUPT] Seq #324 bit flipped by channel
+[TIMEOUT] Seq #324 (RTO = 25.4 ms) -> [RETRANSMIT] Seq #324
+[ACK] Seq #324 confirmed
+[CORRUPT] Seq #329 bit flipped by channel
+[TIMEOUT] Seq #329 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #329
+[ACK] Seq #329 confirmed
+[CORRUPT] Seq #334 bit flipped by channel
+[TIMEOUT] Seq #334 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #334
+[ACK] Seq #334 confirmed
+[CORRUPT] Seq #335 bit flipped by channel
+[TIMEOUT] Seq #335 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #335
+[ACK] Seq #335 confirmed
+[CORRUPT] Seq #343 bit flipped by channel
+[TIMEOUT] Seq #343 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #343
+[CORRUPT] Seq #343 bit flipped by channel
+[TIMEOUT] Seq #343 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #343
+[ACK] Seq #343 confirmed
+[CORRUPT] Seq #346 bit flipped by channel
+[TIMEOUT] Seq #346 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #346
+[ACK] Seq #346 confirmed
+[CORRUPT] Seq #349 bit flipped by channel
+[TIMEOUT] Seq #349 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #349
+[ACK] Seq #349 confirmed
+[CORRUPT] Seq #351 bit flipped by channel
+[TIMEOUT] Seq #351 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #351
+[ACK] Seq #351 confirmed
+[TIMEOUT] Seq #353 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #353
+[ACK] Seq #353 confirmed
+[CORRUPT] Seq #361 bit flipped by channel
+[TIMEOUT] Seq #361 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #361
+[ACK] Seq #361 confirmed
+[TIMEOUT] Seq #366 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #366
+[ACK] Seq #366 confirmed
+[CORRUPT] Seq #369 bit flipped by channel
+[TIMEOUT] Seq #369 (RTO = 25.9 ms) -> [RETRANSMIT] Seq #369
+[ACK] Seq #369 confirmed
+[CORRUPT] Seq #374 bit flipped by channel
+[TIMEOUT] Seq #374 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #374
+[CORRUPT] Seq #374 bit flipped by channel
+[TIMEOUT] Seq #374 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #374
+[ACK] Seq #374 confirmed
+[TIMEOUT] Seq #392 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #392
+[ACK] Seq #392 confirmed
+[CORRUPT] Seq #397 bit flipped by channel
+[TIMEOUT] Seq #397 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #397
+[ACK] Seq #397 confirmed
+[TIMEOUT] Seq #400 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #400
+[ACK] Seq #400 confirmed
+[TIMEOUT] Seq #404 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #404
+[ACK] Seq #404 confirmed
+[TIMEOUT] Seq #411 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #411
+[ACK] Seq #411 confirmed
+[TIMEOUT] Seq #412 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #412
+[ACK] Seq #412 confirmed
+[TIMEOUT] Seq #413 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #413
+[ACK] Seq #413 confirmed
+[CORRUPT] Seq #414 bit flipped by channel
+[TIMEOUT] Seq #414 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #414
+[TIMEOUT] Seq #414 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #414
+[ACK] Seq #414 confirmed
+[TIMEOUT] Seq #415 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #415
+[ACK] Seq #415 confirmed
+[CORRUPT] Seq #418 bit flipped by channel
+[TIMEOUT] Seq #418 (RTO = 25.5 ms) -> [RETRANSMIT] Seq #418
+[CORRUPT] Seq #418 bit flipped by channel
+[TIMEOUT] Seq #418 (RTO = 25.5 ms) -> [RETRANSMIT] Seq #418
+[ACK] Seq #418 confirmed
+[CORRUPT] Seq #419 bit flipped by channel
+[TIMEOUT] Seq #419 (RTO = 25.5 ms) -> [RETRANSMIT] Seq #419
+[ACK] Seq #419 confirmed
+[TIMEOUT] Seq #425 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #425
+[ACK] Seq #425 confirmed
+[CORRUPT] Seq #434 bit flipped by channel
+[TIMEOUT] Seq #434 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #434
+[ACK] Seq #434 confirmed
+[CORRUPT] Seq #441 bit flipped by channel
+[TIMEOUT] Seq #441 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #441
+[ACK] Seq #441 confirmed
+[CORRUPT] Seq #446 bit flipped by channel
+[TIMEOUT] Seq #446 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #446
+[ACK] Seq #446 confirmed
+[CORRUPT] Seq #452 bit flipped by channel
+[TIMEOUT] Seq #452 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #452
+[ACK] Seq #452 confirmed
+[CORRUPT] Seq #458 bit flipped by channel
+[TIMEOUT] Seq #458 (RTO = 26.6 ms) -> [RETRANSMIT] Seq #458
+[ACK] Seq #458 confirmed
+[CORRUPT] Seq #465 bit flipped by channel
+[TIMEOUT] Seq #465 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #465
+[ACK] Seq #465 confirmed
+[CORRUPT] Seq #480 bit flipped by channel
+[TIMEOUT] Seq #480 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #480
+[CORRUPT] Seq #480 bit flipped by channel
+[TIMEOUT] Seq #480 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #480
+[ACK] Seq #480 confirmed
+[CORRUPT] Seq #489 bit flipped by channel
+[TIMEOUT] Seq #489 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #489
+[ACK] Seq #489 confirmed
+[TIMEOUT] Seq #505 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #505
+[ACK] Seq #505 confirmed
+[CORRUPT] Seq #509 bit flipped by channel
+[TIMEOUT] Seq #509 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #509
+[ACK] Seq #509 confirmed
+[TIMEOUT] Seq #510 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #510
+[ACK] Seq #510 confirmed
+[TIMEOUT] Seq #512 (RTO = 25.0 ms) -> [RETRANSMIT] Seq #512
+[ACK] Seq #512 confirmed
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : stop_and_wait
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 612 (Retransmissions: 100, FastRtx: 0, Timeouts: 100)
+Completion Time : 13.15 s
+Throughput      : 45.43 KiB/s | Goodput: 38.01 KiB/s
+Final EstRTT    : 21.1 ms | Final RTO: 25.0 ms
+Integrity       : MATCH
+
+==================== T5: send sample.bin gbn 0.05 0 20 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[TIMEOUT] Seq #3 -> [RETRANSMIT] Window Seq #3..#5 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #7 -> [RETRANSMIT] Window Seq #7..#8 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #10 -> [RETRANSMIT] Window Seq #10..#11 (cwnd reset to 1 MSS)
+[LOSS] Seq #19 dropped by channel
+[TIMEOUT] Seq #19 -> [RETRANSMIT] Window Seq #19..#22 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #19 -> [RETRANSMIT] Seq #19 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[FAST_RTX] 3 dup ACKs for Seq #20 -> [RETRANSMIT] Seq #20 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[LOSS] Seq #20 dropped by channel
+[TIMEOUT] Seq #20 -> [RETRANSMIT] Window Seq #20..#24 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #21 -> [RETRANSMIT] Window Seq #21..#24 (cwnd reset to 1 MSS)
+[LOSS] Seq #22 dropped by channel
+[TIMEOUT] Seq #22 -> [RETRANSMIT] Window Seq #22..#24 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #23 -> [RETRANSMIT] Window Seq #23..#24 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #24 -> [RETRANSMIT] Window Seq #24..#25 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #33 -> [RETRANSMIT] Window Seq #33..#36 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #34 -> [RETRANSMIT] Window Seq #34..#36 (cwnd reset to 1 MSS)
+[LOSS] Seq #35 dropped by channel
+[TIMEOUT] Seq #35 -> [RETRANSMIT] Window Seq #35..#36 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #36 -> [RETRANSMIT] Window Seq #36..#37 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #37 -> [RETRANSMIT] Window Seq #37..#38 (cwnd reset to 1 MSS)
+[LOSS] Seq #39 dropped by channel
+[TIMEOUT] Seq #39 -> [RETRANSMIT] Window Seq #39..#40 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #42 -> [RETRANSMIT] Window Seq #42..#43 (cwnd reset to 1 MSS)
+[LOSS] Seq #44 dropped by channel
+[TIMEOUT] Seq #44 -> [RETRANSMIT] Window Seq #44..#45 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #47 -> [RETRANSMIT] Window Seq #47..#48 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #48 -> [RETRANSMIT] Window Seq #48..#49 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #49 -> [RETRANSMIT] Window Seq #49..#50 (cwnd reset to 1 MSS)
+[LOSS] Seq #54 dropped by channel
+[TIMEOUT] Seq #54 -> [RETRANSMIT] Window Seq #54..#56 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #55 -> [RETRANSMIT] Window Seq #55..#56 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #56 -> [RETRANSMIT] Window Seq #56..#57 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #57 -> [RETRANSMIT] Window Seq #57..#58 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #58 -> [RETRANSMIT] Window Seq #58..#59 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #61 -> [RETRANSMIT] Window Seq #61..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #61 -> [RETRANSMIT] Window Seq #61..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #64 -> [RETRANSMIT] Window Seq #64..#65 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #67 -> [RETRANSMIT] Window Seq #67..#68 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #70 -> [RETRANSMIT] Window Seq #70..#71 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #71 -> [RETRANSMIT] Window Seq #71..#72 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #72 -> [RETRANSMIT] Window Seq #72..#73 (cwnd reset to 1 MSS)
+[LOSS] Seq #74 dropped by channel
+[TIMEOUT] Seq #74 -> [RETRANSMIT] Window Seq #74..#75 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #75 -> [RETRANSMIT] Window Seq #75..#76 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #80 -> [RETRANSMIT] Window Seq #80..#82 (cwnd reset to 1 MSS)
+[LOSS] Seq #88 dropped by channel
+[TIMEOUT] Seq #86 -> [RETRANSMIT] Window Seq #86..#88 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #94 -> [RETRANSMIT] Window Seq #94..#96 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #96 -> [RETRANSMIT] Window Seq #96..#97 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #97 -> [RETRANSMIT] Window Seq #97..#98 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #102 -> [RETRANSMIT] Window Seq #102..#104 (cwnd reset to 1 MSS)
+[LOSS] Seq #104 dropped by channel
+[TIMEOUT] Seq #103 -> [RETRANSMIT] Window Seq #103..#104 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #104 -> [RETRANSMIT] Window Seq #104..#105 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #105 -> [RETRANSMIT] Window Seq #105..#106 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #106 -> [RETRANSMIT] Window Seq #106..#107 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #107 -> [RETRANSMIT] Window Seq #107..#108 (cwnd reset to 1 MSS)
+[LOSS] Seq #108 dropped by channel
+[TIMEOUT] Seq #108 -> [RETRANSMIT] Window Seq #108..#109 (cwnd reset to 1 MSS)
+[LOSS] Seq #109 dropped by channel
+[TIMEOUT] Seq #109 -> [RETRANSMIT] Window Seq #109..#110 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #110 -> [RETRANSMIT] Window Seq #110..#111 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #115 -> [RETRANSMIT] Window Seq #115..#117 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #116 -> [RETRANSMIT] Window Seq #116..#117 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #119 -> [RETRANSMIT] Window Seq #119..#120 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #120 -> [RETRANSMIT] Window Seq #120..#121 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #127 -> [RETRANSMIT] Window Seq #127..#129 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #129 -> [RETRANSMIT] Window Seq #129..#130 (cwnd reset to 1 MSS)
+[LOSS] Seq #129 dropped by channel
+[TIMEOUT] Seq #129 -> [RETRANSMIT] Window Seq #129..#130 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #132 -> [RETRANSMIT] Window Seq #132..#133 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Window Seq #133..#134 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #134 -> [RETRANSMIT] Window Seq #134..#135 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #135 -> [RETRANSMIT] Window Seq #135..#136 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #136 -> [RETRANSMIT] Window Seq #136..#137 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #137 -> [RETRANSMIT] Window Seq #137..#138 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #138 -> [RETRANSMIT] Window Seq #138..#139 (cwnd reset to 1 MSS)
+[LOSS] Seq #140 dropped by channel
+[TIMEOUT] Seq #139 -> [RETRANSMIT] Window Seq #139..#140 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #147 -> [RETRANSMIT] Seq #147 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #147 -> [RETRANSMIT] Window Seq #147..#151 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #148 -> [RETRANSMIT] Seq #148 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #149 -> [RETRANSMIT] Window Seq #149..#151 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #151 -> [RETRANSMIT] Window Seq #151..#152 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #152 -> [RETRANSMIT] Window Seq #152..#153 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #155 -> [RETRANSMIT] Window Seq #155..#156 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #158 -> [RETRANSMIT] Window Seq #158..#159 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #159 -> [RETRANSMIT] Window Seq #159..#160 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #160 -> [RETRANSMIT] Window Seq #160..#161 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #161 -> [RETRANSMIT] Window Seq #161..#162 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #164 -> [RETRANSMIT] Window Seq #164..#165 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #167 -> [RETRANSMIT] Window Seq #167..#168 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #168 -> [RETRANSMIT] Window Seq #168..#169 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #169 -> [RETRANSMIT] Window Seq #169..#170 (cwnd reset to 1 MSS)
+[LOSS] Seq #175 dropped by channel
+[TIMEOUT] Seq #175 -> [RETRANSMIT] Window Seq #175..#177 (cwnd reset to 1 MSS)
+[LOSS] Seq #177 dropped by channel
+[TIMEOUT] Seq #177 -> [RETRANSMIT] Window Seq #177..#178 (cwnd reset to 1 MSS)
+[LOSS] Seq #178 dropped by channel
+[TIMEOUT] Seq #178 -> [RETRANSMIT] Window Seq #178..#179 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #184 -> [RETRANSMIT] Window Seq #184..#186 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #185 -> [RETRANSMIT] Window Seq #185..#186 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #186 -> [RETRANSMIT] Window Seq #186..#187 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #189 -> [RETRANSMIT] Window Seq #189..#190 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #195 -> [RETRANSMIT] Window Seq #195..#197 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #199 -> [RETRANSMIT] Window Seq #199..#200 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #202 -> [RETRANSMIT] Window Seq #202..#203 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #205 -> [RETRANSMIT] Window Seq #205..#206 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #208 -> [RETRANSMIT] Window Seq #208..#209 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #209 -> [RETRANSMIT] Window Seq #209..#210 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #212 -> [RETRANSMIT] Window Seq #212..#213 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #213 -> [RETRANSMIT] Window Seq #213..#214 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #214 -> [RETRANSMIT] Window Seq #214..#215 (cwnd reset to 1 MSS)
+[LOSS] Seq #214 dropped by channel
+[TIMEOUT] Seq #214 -> [RETRANSMIT] Window Seq #214..#215 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #215 -> [RETRANSMIT] Window Seq #215..#216 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #216 -> [RETRANSMIT] Window Seq #216..#217 (cwnd reset to 1 MSS)
+[LOSS] Seq #216 dropped by channel
+[TIMEOUT] Seq #216 -> [RETRANSMIT] Window Seq #216..#217 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #219 -> [RETRANSMIT] Window Seq #219..#220 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #222 -> [RETRANSMIT] Window Seq #222..#223 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #225 -> [RETRANSMIT] Window Seq #225..#226 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #228 -> [RETRANSMIT] Window Seq #228..#229 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #235 -> [RETRANSMIT] Window Seq #235..#237 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #239 -> [RETRANSMIT] Window Seq #239..#240 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #242 -> [RETRANSMIT] Window Seq #242..#243 (cwnd reset to 1 MSS)
+[LOSS] Seq #242 dropped by channel
+[TIMEOUT] Seq #242 -> [RETRANSMIT] Window Seq #242..#243 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #245 -> [RETRANSMIT] Window Seq #245..#246 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #246 -> [RETRANSMIT] Window Seq #246..#247 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #251 -> [RETRANSMIT] Window Seq #251..#253 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #252 -> [RETRANSMIT] Window Seq #252..#253 (cwnd reset to 1 MSS)
+[LOSS] Seq #254 dropped by channel
+[TIMEOUT] Seq #254 -> [RETRANSMIT] Window Seq #254..#255 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #257 -> [RETRANSMIT] Window Seq #257..#258 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #258 -> [RETRANSMIT] Window Seq #258..#259 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #259 -> [RETRANSMIT] Window Seq #259..#260 (cwnd reset to 1 MSS)
+[LOSS] Seq #261 dropped by channel
+[TIMEOUT] Seq #260 -> [RETRANSMIT] Window Seq #260..#261 (cwnd reset to 1 MSS)
+[LOSS] Seq #264 dropped by channel
+[TIMEOUT] Seq #264 -> [RETRANSMIT] Window Seq #264..#266 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #266 -> [RETRANSMIT] Window Seq #266..#267 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #267 -> [RETRANSMIT] Window Seq #267..#268 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #268 -> [RETRANSMIT] Window Seq #268..#269 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #275 -> [RETRANSMIT] Window Seq #275..#277 (cwnd reset to 1 MSS)
+[LOSS] Seq #276 dropped by channel
+[TIMEOUT] Seq #276 -> [RETRANSMIT] Window Seq #276..#277 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #277 -> [RETRANSMIT] Window Seq #277..#278 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #278 -> [RETRANSMIT] Window Seq #278..#279 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #279 -> [RETRANSMIT] Window Seq #279..#280 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #280 -> [RETRANSMIT] Window Seq #280..#281 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #281 -> [RETRANSMIT] Window Seq #281..#282 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #286 -> [RETRANSMIT] Window Seq #286..#287 (cwnd reset to 1 MSS)
+[LOSS] Seq #286 dropped by channel
+[TIMEOUT] Seq #286 -> [RETRANSMIT] Window Seq #286..#287 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #289 -> [RETRANSMIT] Window Seq #289..#290 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #290 -> [RETRANSMIT] Window Seq #290..#291 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #291 -> [RETRANSMIT] Window Seq #291..#292 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #292 -> [RETRANSMIT] Window Seq #292..#293 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #298 -> [RETRANSMIT] Window Seq #298..#300 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #299 -> [RETRANSMIT] Window Seq #299..#300 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #302 -> [RETRANSMIT] Window Seq #302..#303 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #303 -> [RETRANSMIT] Window Seq #303..#304 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #304 -> [RETRANSMIT] Window Seq #304..#305 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #305 -> [RETRANSMIT] Window Seq #305..#306 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #306 -> [RETRANSMIT] Window Seq #306..#307 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #307 -> [RETRANSMIT] Window Seq #307..#308 (cwnd reset to 1 MSS)
+[LOSS] Seq #307 dropped by channel
+[TIMEOUT] Seq #307 -> [RETRANSMIT] Window Seq #307..#308 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #307 -> [RETRANSMIT] Window Seq #307..#308 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #318 -> [RETRANSMIT] Window Seq #318..#321 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #319 -> [RETRANSMIT] Window Seq #319..#321 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #320 -> [RETRANSMIT] Window Seq #320..#321 (cwnd reset to 1 MSS)
+[LOSS] Seq #320 dropped by channel
+[TIMEOUT] Seq #320 -> [RETRANSMIT] Window Seq #320..#321 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #323 -> [RETRANSMIT] Window Seq #323..#324 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #330 -> [RETRANSMIT] Window Seq #330..#332 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #332 -> [RETRANSMIT] Window Seq #332..#333 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #335 -> [RETRANSMIT] Window Seq #335..#336 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #336 -> [RETRANSMIT] Window Seq #336..#337 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #337 -> [RETRANSMIT] Window Seq #337..#338 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #338 -> [RETRANSMIT] Window Seq #338..#339 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #339 -> [RETRANSMIT] Window Seq #339..#340 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #340 -> [RETRANSMIT] Window Seq #340..#341 (cwnd reset to 1 MSS)
+[LOSS] Seq #342 dropped by channel
+[TIMEOUT] Seq #341 -> [RETRANSMIT] Window Seq #341..#342 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #342 -> [RETRANSMIT] Window Seq #342..#343 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #348 -> [RETRANSMIT] Window Seq #348..#350 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #349 -> [RETRANSMIT] Window Seq #349..#350 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #350 -> [RETRANSMIT] Window Seq #350..#351 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #353 -> [RETRANSMIT] Window Seq #353..#354 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #356 -> [RETRANSMIT] Window Seq #356..#357 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #357 -> [RETRANSMIT] Window Seq #357..#358 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #358 -> [RETRANSMIT] Window Seq #358..#359 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #359 -> [RETRANSMIT] Window Seq #359..#360 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #362 -> [RETRANSMIT] Window Seq #362..#363 (cwnd reset to 1 MSS)
+[LOSS] Seq #362 dropped by channel
+[TIMEOUT] Seq #362 -> [RETRANSMIT] Window Seq #362..#363 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #363 -> [RETRANSMIT] Window Seq #363..#364 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #366 -> [RETRANSMIT] Window Seq #366..#367 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #367 -> [RETRANSMIT] Window Seq #367..#368 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #368 -> [RETRANSMIT] Window Seq #368..#369 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #369 -> [RETRANSMIT] Window Seq #369..#370 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #372 -> [RETRANSMIT] Window Seq #372..#373 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #373 -> [RETRANSMIT] Window Seq #373..#374 (cwnd reset to 1 MSS)
+[LOSS] Seq #374 dropped by channel
+[TIMEOUT] Seq #374 -> [RETRANSMIT] Window Seq #374..#375 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #376 -> [RETRANSMIT] Window Seq #376..#377 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #379 -> [RETRANSMIT] Seq #379 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #379 -> [RETRANSMIT] Window Seq #379..#382 (cwnd reset to 1 MSS)
+[LOSS] Seq #381 dropped by channel
+[FAST_RTX] 3 dup ACKs for Seq #380 -> [RETRANSMIT] Seq #380 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[FAST_RTX] 3 dup ACKs for Seq #381 -> [RETRANSMIT] Seq #381 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #381 -> [RETRANSMIT] Window Seq #381..#384 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #382 -> [RETRANSMIT] Seq #382 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[LOSS] Seq #386 dropped by channel
+[TIMEOUT] Seq #383 -> [RETRANSMIT] Window Seq #383..#386 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #388 -> [RETRANSMIT] Window Seq #388..#389 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #389 -> [RETRANSMIT] Window Seq #389..#390 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #390 -> [RETRANSMIT] Window Seq #390..#391 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #391 -> [RETRANSMIT] Window Seq #391..#392 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #392 -> [RETRANSMIT] Window Seq #392..#393 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #397 -> [RETRANSMIT] Window Seq #397..#399 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #398 -> [RETRANSMIT] Window Seq #398..#399 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #399 -> [RETRANSMIT] Window Seq #399..#400 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #402 -> [RETRANSMIT] Window Seq #402..#403 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #403 -> [RETRANSMIT] Window Seq #403..#404 (cwnd reset to 1 MSS)
+[LOSS] Seq #403 dropped by channel
+[TIMEOUT] Seq #403 -> [RETRANSMIT] Window Seq #403..#404 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #404 -> [RETRANSMIT] Window Seq #404..#405 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #405 -> [RETRANSMIT] Window Seq #405..#406 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #412 -> [RETRANSMIT] Window Seq #412..#414 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #413 -> [RETRANSMIT] Window Seq #413..#414 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #414 -> [RETRANSMIT] Window Seq #414..#415 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #415 -> [RETRANSMIT] Window Seq #415..#416 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #416 -> [RETRANSMIT] Window Seq #416..#417 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #417 -> [RETRANSMIT] Window Seq #417..#418 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #420 -> [RETRANSMIT] Window Seq #420..#421 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #425 -> [RETRANSMIT] Window Seq #425..#427 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #427 -> [RETRANSMIT] Window Seq #427..#428 (cwnd reset to 1 MSS)
+[LOSS] Seq #431 dropped by channel
+[TIMEOUT] Seq #431 -> [RETRANSMIT] Window Seq #431..#432 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #432 -> [RETRANSMIT] Window Seq #432..#433 (cwnd reset to 1 MSS)
+[LOSS] Seq #434 dropped by channel
+[TIMEOUT] Seq #434 -> [RETRANSMIT] Window Seq #434..#435 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #435 -> [RETRANSMIT] Window Seq #435..#436 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #436 -> [RETRANSMIT] Window Seq #436..#437 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #437 -> [RETRANSMIT] Window Seq #437..#438 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #438 -> [RETRANSMIT] Window Seq #438..#439 (cwnd reset to 1 MSS)
+[LOSS] Seq #443 dropped by channel
+[TIMEOUT] Seq #443 -> [RETRANSMIT] Window Seq #443..#445 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #447 -> [RETRANSMIT] Window Seq #447..#448 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #450 -> [RETRANSMIT] Window Seq #450..#451 (cwnd reset to 1 MSS)
+[LOSS] Seq #450 dropped by channel
+[TIMEOUT] Seq #450 -> [RETRANSMIT] Window Seq #450..#451 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #451 -> [RETRANSMIT] Window Seq #451..#452 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #452 -> [RETRANSMIT] Window Seq #452..#453 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #462 -> [RETRANSMIT] Seq #462 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #462 -> [RETRANSMIT] Window Seq #462..#466 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #464 -> [RETRANSMIT] Window Seq #464..#466 (cwnd reset to 1 MSS)
+[LOSS] Seq #464 dropped by channel
+[TIMEOUT] Seq #464 -> [RETRANSMIT] Window Seq #464..#466 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #465 -> [RETRANSMIT] Window Seq #465..#466 (cwnd reset to 1 MSS)
+[LOSS] Seq #468 dropped by channel
+[TIMEOUT] Seq #468 -> [RETRANSMIT] Window Seq #468..#469 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #471 -> [RETRANSMIT] Window Seq #471..#472 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #472 -> [RETRANSMIT] Window Seq #472..#473 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #475 -> [RETRANSMIT] Window Seq #475..#476 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #476 -> [RETRANSMIT] Window Seq #476..#477 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #477 -> [RETRANSMIT] Window Seq #477..#478 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#481 (cwnd reset to 1 MSS)
+[LOSS] Seq #480 dropped by channel
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#481 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #482 -> [RETRANSMIT] Window Seq #482..#483 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #487 -> [RETRANSMIT] Window Seq #487..#489 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #488 -> [RETRANSMIT] Window Seq #488..#489 (cwnd reset to 1 MSS)
+[LOSS] Seq #490 dropped by channel
+[TIMEOUT] Seq #489 -> [RETRANSMIT] Window Seq #489..#490 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #490 -> [RETRANSMIT] Window Seq #490..#491 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #491 -> [RETRANSMIT] Window Seq #491..#492 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #498 -> [RETRANSMIT] Window Seq #498..#500 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #499 -> [RETRANSMIT] Window Seq #499..#500 (cwnd reset to 1 MSS)
+[LOSS] Seq #501 dropped by channel
+[TIMEOUT] Seq #500 -> [RETRANSMIT] Window Seq #500..#501 (cwnd reset to 1 MSS)
+[LOSS] Seq #503 dropped by channel
+[TIMEOUT] Seq #503 -> [RETRANSMIT] Window Seq #503..#504 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #506 -> [RETRANSMIT] Window Seq #506..#507 (cwnd reset to 1 MSS)
+[LOSS] Seq #508 dropped by channel
+[TIMEOUT] Seq #508 -> [RETRANSMIT] Window Seq #508..#509 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #509 -> [RETRANSMIT] Window Seq #509..#510 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #509 -> [RETRANSMIT] Window Seq #509..#510 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #511 -> [RETRANSMIT] Window Seq #511..#512 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #512 -> [RETRANSMIT] Window Seq #512..#512 (cwnd reset to 1 MSS)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : gbn
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 1053 (Retransmissions: 541, FastRtx: 9, Timeouts: 240)
+Completion Time : 25.59 s
+Throughput      : 40.18 KiB/s | Goodput: 19.54 KiB/s
+Final EstRTT    : 40.8 ms | Final RTO: 42.1 ms
+Integrity       : MATCH
+
+==================== T6: send sample.bin gbn 0 0 10 0.1 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[TIMEOUT] Seq #3 -> [RETRANSMIT] Window Seq #3..#5 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #4 -> [RETRANSMIT] Window Seq #4..#5 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #5 -> [RETRANSMIT] Window Seq #5..#6 (cwnd reset to 1 MSS)
+[REORDER] Seq #6 delayed behind Seq #7
+[TIMEOUT] Seq #7 -> [RETRANSMIT] Window Seq #7..#8 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #8 -> [RETRANSMIT] Window Seq #8..#9 (cwnd reset to 1 MSS)
+[REORDER] Seq #11 delayed behind Seq #12
+[TIMEOUT] Seq #12 -> [RETRANSMIT] Window Seq #12..#13 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #13 -> [RETRANSMIT] Window Seq #13..#14 (cwnd reset to 1 MSS)
+[REORDER] Seq #14 delayed behind Seq #15
+[TIMEOUT] Seq #15 -> [RETRANSMIT] Window Seq #15..#16 (cwnd reset to 1 MSS)
+[REORDER] Seq #15 delayed behind Seq #16
+[TIMEOUT] Seq #16 -> [RETRANSMIT] Window Seq #16..#17 (cwnd reset to 1 MSS)
+[REORDER] Seq #16 delayed behind Seq #17
+[TIMEOUT] Seq #17 -> [RETRANSMIT] Window Seq #17..#18 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #20 -> [RETRANSMIT] Window Seq #20..#21 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #25 -> [RETRANSMIT] Window Seq #25..#26 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #26 -> [RETRANSMIT] Window Seq #26..#27 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #29 -> [RETRANSMIT] Window Seq #29..#30 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #30 -> [RETRANSMIT] Window Seq #30..#31 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #31 -> [RETRANSMIT] Window Seq #31..#32 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #32 -> [RETRANSMIT] Window Seq #32..#33 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #33 -> [RETRANSMIT] Window Seq #33..#34 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #34 -> [RETRANSMIT] Window Seq #34..#35 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #35 -> [RETRANSMIT] Window Seq #35..#36 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #36 -> [RETRANSMIT] Window Seq #36..#37 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #41 -> [RETRANSMIT] Window Seq #41..#42 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #44 -> [RETRANSMIT] Window Seq #44..#45 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #45 -> [RETRANSMIT] Window Seq #45..#46 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #46 -> [RETRANSMIT] Window Seq #46..#47 (cwnd reset to 1 MSS)
+[REORDER] Seq #47 delayed behind Seq #48
+[TIMEOUT] Seq #48 -> [RETRANSMIT] Window Seq #48..#49 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #54 -> [RETRANSMIT] Window Seq #54..#56 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #60 -> [RETRANSMIT] Window Seq #60..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #61 -> [RETRANSMIT] Window Seq #61..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #64 -> [RETRANSMIT] Window Seq #64..#65 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #65 -> [RETRANSMIT] Window Seq #65..#66 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #66 -> [RETRANSMIT] Window Seq #66..#67 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #67 -> [RETRANSMIT] Window Seq #67..#68 (cwnd reset to 1 MSS)
+[REORDER] Seq #70 delayed behind Seq #71
+[TIMEOUT] Seq #71 -> [RETRANSMIT] Window Seq #71..#72 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #74 -> [RETRANSMIT] Window Seq #74..#75 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #75 -> [RETRANSMIT] Window Seq #75..#76 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #82 -> [RETRANSMIT] Window Seq #82..#84 (cwnd reset to 1 MSS)
+[REORDER] Seq #86 delayed behind Seq #87
+[TIMEOUT] Seq #87 -> [RETRANSMIT] Window Seq #87..#89 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #88 -> [RETRANSMIT] Window Seq #88..#89 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #89 -> [RETRANSMIT] Window Seq #89..#90 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #90 -> [RETRANSMIT] Window Seq #90..#91 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #91 -> [RETRANSMIT] Window Seq #91..#92 (cwnd reset to 1 MSS)
+[REORDER] Seq #91 delayed behind Seq #92
+[TIMEOUT] Seq #92 -> [RETRANSMIT] Window Seq #92..#93 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #93 -> [RETRANSMIT] Window Seq #93..#94 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #94 -> [RETRANSMIT] Window Seq #94..#95 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #95 -> [RETRANSMIT] Window Seq #95..#96 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #96 -> [RETRANSMIT] Window Seq #96..#97 (cwnd reset to 1 MSS)
+[REORDER] Seq #96 delayed behind Seq #97
+[TIMEOUT] Seq #97 -> [RETRANSMIT] Window Seq #97..#98 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #98 -> [RETRANSMIT] Window Seq #98..#99 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #99 -> [RETRANSMIT] Window Seq #99..#100 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #100 -> [RETRANSMIT] Window Seq #100..#101 (cwnd reset to 1 MSS)
+[REORDER] Seq #101 delayed behind Seq #102
+[TIMEOUT] Seq #102 -> [RETRANSMIT] Window Seq #102..#103 (cwnd reset to 1 MSS)
+[REORDER] Seq #108 delayed behind Seq #109
+[REORDER] Seq #110 delayed behind Seq #111
+[FAST_RTX] 3 dup ACKs for Seq #109 -> [RETRANSMIT] Seq #109 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #110 -> [RETRANSMIT] Window Seq #110..#113 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #111 -> [RETRANSMIT] Window Seq #111..#113 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #112 -> [RETRANSMIT] Window Seq #112..#113 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #113 -> [RETRANSMIT] Window Seq #113..#114 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #116 -> [RETRANSMIT] Window Seq #116..#117 (cwnd reset to 1 MSS)
+[REORDER] Seq #119 delayed behind Seq #120
+[TIMEOUT] Seq #120 -> [RETRANSMIT] Window Seq #120..#122 (cwnd reset to 1 MSS)
+[REORDER] Seq #121 delayed behind Seq #122
+[TIMEOUT] Seq #122 -> [RETRANSMIT] Window Seq #122..#123 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #123 -> [RETRANSMIT] Window Seq #123..#124 (cwnd reset to 1 MSS)
+[REORDER] Seq #123 delayed behind Seq #124
+[TIMEOUT] Seq #124 -> [RETRANSMIT] Window Seq #124..#125 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #125 -> [RETRANSMIT] Window Seq #125..#126 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #128 -> [RETRANSMIT] Window Seq #128..#129 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #129 -> [RETRANSMIT] Window Seq #129..#130 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #130 -> [RETRANSMIT] Window Seq #130..#131 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #131 -> [RETRANSMIT] Window Seq #131..#132 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #132 -> [RETRANSMIT] Window Seq #132..#133 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Window Seq #133..#134 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #134 -> [RETRANSMIT] Window Seq #134..#135 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #135 -> [RETRANSMIT] Window Seq #135..#136 (cwnd reset to 1 MSS)
+[REORDER] Seq #140 delayed behind Seq #141
+[TIMEOUT] Seq #141 -> [RETRANSMIT] Window Seq #141..#143 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #142 -> [RETRANSMIT] Window Seq #142..#143 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #143 -> [RETRANSMIT] Window Seq #143..#144 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #144 -> [RETRANSMIT] Window Seq #144..#145 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #145 -> [RETRANSMIT] Window Seq #145..#146 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #146 -> [RETRANSMIT] Window Seq #146..#147 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #147 -> [RETRANSMIT] Window Seq #147..#148 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #148 -> [RETRANSMIT] Window Seq #148..#149 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #151 -> [RETRANSMIT] Window Seq #151..#152 (cwnd reset to 1 MSS)
+[REORDER] Seq #152 delayed behind Seq #153
+[TIMEOUT] Seq #153 -> [RETRANSMIT] Window Seq #153..#154 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #154 -> [RETRANSMIT] Window Seq #154..#155 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #155 -> [RETRANSMIT] Window Seq #155..#156 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #156 -> [RETRANSMIT] Window Seq #156..#157 (cwnd reset to 1 MSS)
+[REORDER] Seq #158 delayed behind Seq #159
+[TIMEOUT] Seq #159 -> [RETRANSMIT] Window Seq #159..#160 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #162 -> [RETRANSMIT] Window Seq #162..#163 (cwnd reset to 1 MSS)
+[REORDER] Seq #163 delayed behind Seq #164
+[TIMEOUT] Seq #164 -> [RETRANSMIT] Window Seq #164..#165 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #165 -> [RETRANSMIT] Window Seq #165..#166 (cwnd reset to 1 MSS)
+[REORDER] Seq #166 delayed behind Seq #167
+[TIMEOUT] Seq #167 -> [RETRANSMIT] Window Seq #167..#168 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #168 -> [RETRANSMIT] Window Seq #168..#169 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #169 -> [RETRANSMIT] Window Seq #169..#170 (cwnd reset to 1 MSS)
+[REORDER] Seq #169 delayed behind Seq #170
+[TIMEOUT] Seq #170 -> [RETRANSMIT] Window Seq #170..#171 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #171 -> [RETRANSMIT] Window Seq #171..#172 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #172 -> [RETRANSMIT] Window Seq #172..#173 (cwnd reset to 1 MSS)
+[REORDER] Seq #174 delayed behind Seq #175
+[TIMEOUT] Seq #175 -> [RETRANSMIT] Window Seq #175..#176 (cwnd reset to 1 MSS)
+[REORDER] Seq #175 delayed behind Seq #176
+[TIMEOUT] Seq #176 -> [RETRANSMIT] Window Seq #176..#177 (cwnd reset to 1 MSS)
+[REORDER] Seq #177 delayed behind Seq #178
+[TIMEOUT] Seq #178 -> [RETRANSMIT] Window Seq #178..#179 (cwnd reset to 1 MSS)
+[REORDER] Seq #179 delayed behind Seq #180
+[TIMEOUT] Seq #180 -> [RETRANSMIT] Window Seq #180..#181 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #181 -> [RETRANSMIT] Window Seq #181..#182 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #184 -> [RETRANSMIT] Window Seq #184..#185 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #185 -> [RETRANSMIT] Window Seq #185..#186 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #186 -> [RETRANSMIT] Window Seq #186..#187 (cwnd reset to 1 MSS)
+[REORDER] Seq #189 delayed behind Seq #190
+[TIMEOUT] Seq #190 -> [RETRANSMIT] Window Seq #190..#191 (cwnd reset to 1 MSS)
+[REORDER] Seq #191 delayed behind Seq #192
+[TIMEOUT] Seq #192 -> [RETRANSMIT] Window Seq #192..#193 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #193 -> [RETRANSMIT] Window Seq #193..#194 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #194 -> [RETRANSMIT] Window Seq #194..#195 (cwnd reset to 1 MSS)
+[REORDER] Seq #194 delayed behind Seq #195
+[TIMEOUT] Seq #195 -> [RETRANSMIT] Window Seq #195..#196 (cwnd reset to 1 MSS)
+[REORDER] Seq #199 delayed behind Seq #200
+[TIMEOUT] Seq #200 -> [RETRANSMIT] Window Seq #200..#202 (cwnd reset to 1 MSS)
+[REORDER] Seq #200 delayed behind Seq #201
+[TIMEOUT] Seq #201 -> [RETRANSMIT] Window Seq #201..#202 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #202 -> [RETRANSMIT] Window Seq #202..#203 (cwnd reset to 1 MSS)
+[REORDER] Seq #202 delayed behind Seq #203
+[TIMEOUT] Seq #203 -> [RETRANSMIT] Window Seq #203..#204 (cwnd reset to 1 MSS)
+[REORDER] Seq #204 delayed behind Seq #205
+[TIMEOUT] Seq #205 -> [RETRANSMIT] Window Seq #205..#206 (cwnd reset to 1 MSS)
+[REORDER] Seq #206 delayed behind Seq #207
+[TIMEOUT] Seq #207 -> [RETRANSMIT] Window Seq #207..#208 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #208 -> [RETRANSMIT] Window Seq #208..#209 (cwnd reset to 1 MSS)
+[REORDER] Seq #213 delayed behind Seq #214
+[TIMEOUT] Seq #214 -> [RETRANSMIT] Window Seq #214..#216 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #215 -> [RETRANSMIT] Window Seq #215..#216 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #216 -> [RETRANSMIT] Window Seq #216..#217 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #217 -> [RETRANSMIT] Window Seq #217..#218 (cwnd reset to 1 MSS)
+[REORDER] Seq #217 delayed behind Seq #218
+[TIMEOUT] Seq #218 -> [RETRANSMIT] Window Seq #218..#219 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #219 -> [RETRANSMIT] Window Seq #219..#220 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #220 -> [RETRANSMIT] Window Seq #220..#221 (cwnd reset to 1 MSS)
+[REORDER] Seq #220 delayed behind Seq #221
+[TIMEOUT] Seq #221 -> [RETRANSMIT] Window Seq #221..#222 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #222 -> [RETRANSMIT] Window Seq #222..#223 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #223 -> [RETRANSMIT] Window Seq #223..#224 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #224 -> [RETRANSMIT] Window Seq #224..#225 (cwnd reset to 1 MSS)
+[REORDER] Seq #225 delayed behind Seq #226
+[TIMEOUT] Seq #226 -> [RETRANSMIT] Window Seq #226..#227 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #227 -> [RETRANSMIT] Window Seq #227..#228 (cwnd reset to 1 MSS)
+[REORDER] Seq #231 delayed behind Seq #232
+[TIMEOUT] Seq #232 -> [RETRANSMIT] Window Seq #232..#234 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #233 -> [RETRANSMIT] Window Seq #233..#234 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #234 -> [RETRANSMIT] Window Seq #234..#235 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #243 -> [RETRANSMIT] Seq #243 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #243 -> [RETRANSMIT] Window Seq #243..#247 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #245 -> [RETRANSMIT] Window Seq #245..#247 (cwnd reset to 1 MSS)
+[REORDER] Seq #246 delayed behind Seq #247
+[TIMEOUT] Seq #247 -> [RETRANSMIT] Window Seq #247..#248 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #248 -> [RETRANSMIT] Window Seq #248..#249 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #251 -> [RETRANSMIT] Window Seq #251..#252 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #252 -> [RETRANSMIT] Window Seq #252..#253 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #253 -> [RETRANSMIT] Window Seq #253..#254 (cwnd reset to 1 MSS)
+[REORDER] Seq #255 delayed behind Seq #256
+[TIMEOUT] Seq #256 -> [RETRANSMIT] Window Seq #256..#257 (cwnd reset to 1 MSS)
+[REORDER] Seq #260 delayed behind Seq #261
+[TIMEOUT] Seq #261 -> [RETRANSMIT] Window Seq #261..#263 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #262 -> [RETRANSMIT] Window Seq #262..#263 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #263 -> [RETRANSMIT] Window Seq #263..#264 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #264 -> [RETRANSMIT] Window Seq #264..#265 (cwnd reset to 1 MSS)
+[REORDER] Seq #264 delayed behind Seq #265
+[TIMEOUT] Seq #265 -> [RETRANSMIT] Window Seq #265..#266 (cwnd reset to 1 MSS)
+[REORDER] Seq #266 delayed behind Seq #267
+[TIMEOUT] Seq #267 -> [RETRANSMIT] Window Seq #267..#268 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #268 -> [RETRANSMIT] Window Seq #268..#269 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #269 -> [RETRANSMIT] Window Seq #269..#270 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #270 -> [RETRANSMIT] Window Seq #270..#271 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #275 -> [RETRANSMIT] Window Seq #275..#277 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #276 -> [RETRANSMIT] Window Seq #276..#277 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #277 -> [RETRANSMIT] Window Seq #277..#278 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #278 -> [RETRANSMIT] Window Seq #278..#279 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #279 -> [RETRANSMIT] Window Seq #279..#280 (cwnd reset to 1 MSS)
+[REORDER] Seq #280 delayed behind Seq #281
+[TIMEOUT] Seq #281 -> [RETRANSMIT] Window Seq #281..#282 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #282 -> [RETRANSMIT] Window Seq #282..#283 (cwnd reset to 1 MSS)
+[REORDER] Seq #282 delayed behind Seq #283
+[TIMEOUT] Seq #283 -> [RETRANSMIT] Window Seq #283..#284 (cwnd reset to 1 MSS)
+[REORDER] Seq #285 delayed behind Seq #286
+[TIMEOUT] Seq #286 -> [RETRANSMIT] Window Seq #286..#287 (cwnd reset to 1 MSS)
+[REORDER] Seq #287 delayed behind Seq #288
+[TIMEOUT] Seq #288 -> [RETRANSMIT] Window Seq #288..#289 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #289 -> [RETRANSMIT] Window Seq #289..#290 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #290 -> [RETRANSMIT] Window Seq #290..#291 (cwnd reset to 1 MSS)
+[REORDER] Seq #291 delayed behind Seq #292
+[TIMEOUT] Seq #292 -> [RETRANSMIT] Window Seq #292..#293 (cwnd reset to 1 MSS)
+[REORDER] Seq #294 delayed behind Seq #295
+[TIMEOUT] Seq #295 -> [RETRANSMIT] Window Seq #295..#296 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #296 -> [RETRANSMIT] Window Seq #296..#297 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #299 -> [RETRANSMIT] Window Seq #299..#300 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #300 -> [RETRANSMIT] Window Seq #300..#301 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #301 -> [RETRANSMIT] Window Seq #301..#302 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #302 -> [RETRANSMIT] Window Seq #302..#303 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #303 -> [RETRANSMIT] Window Seq #303..#304 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #306 -> [RETRANSMIT] Window Seq #306..#307 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #307 -> [RETRANSMIT] Window Seq #307..#308 (cwnd reset to 1 MSS)
+[REORDER] Seq #310 delayed behind Seq #311
+[TIMEOUT] Seq #311 -> [RETRANSMIT] Window Seq #311..#312 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #312 -> [RETRANSMIT] Window Seq #312..#313 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #313 -> [RETRANSMIT] Window Seq #313..#314 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #316 -> [RETRANSMIT] Window Seq #316..#317 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #317 -> [RETRANSMIT] Window Seq #317..#318 (cwnd reset to 1 MSS)
+[REORDER] Seq #318 delayed behind Seq #319
+[TIMEOUT] Seq #319 -> [RETRANSMIT] Window Seq #319..#320 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #320 -> [RETRANSMIT] Window Seq #320..#321 (cwnd reset to 1 MSS)
+[REORDER] Seq #320 delayed behind Seq #321
+[TIMEOUT] Seq #321 -> [RETRANSMIT] Window Seq #321..#322 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #322 -> [RETRANSMIT] Window Seq #322..#323 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #323 -> [RETRANSMIT] Window Seq #323..#324 (cwnd reset to 1 MSS)
+[REORDER] Seq #323 delayed behind Seq #324
+[TIMEOUT] Seq #324 -> [RETRANSMIT] Window Seq #324..#325 (cwnd reset to 1 MSS)
+[REORDER] Seq #325 delayed behind Seq #326
+[TIMEOUT] Seq #326 -> [RETRANSMIT] Window Seq #326..#327 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #327 -> [RETRANSMIT] Window Seq #327..#328 (cwnd reset to 1 MSS)
+[REORDER] Seq #327 delayed behind Seq #328
+[TIMEOUT] Seq #328 -> [RETRANSMIT] Window Seq #328..#329 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #329 -> [RETRANSMIT] Window Seq #329..#330 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #330 -> [RETRANSMIT] Window Seq #330..#331 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #331 -> [RETRANSMIT] Window Seq #331..#332 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #332 -> [RETRANSMIT] Window Seq #332..#333 (cwnd reset to 1 MSS)
+[REORDER] Seq #333 delayed behind Seq #334
+[TIMEOUT] Seq #334 -> [RETRANSMIT] Window Seq #334..#335 (cwnd reset to 1 MSS)
+[REORDER] Seq #335 delayed behind Seq #336
+[TIMEOUT] Seq #336 -> [RETRANSMIT] Window Seq #336..#337 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #337 -> [RETRANSMIT] Window Seq #337..#338 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #338 -> [RETRANSMIT] Window Seq #338..#339 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #341 -> [RETRANSMIT] Window Seq #341..#342 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #344 -> [RETRANSMIT] Window Seq #344..#345 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #347 -> [RETRANSMIT] Window Seq #347..#348 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #348 -> [RETRANSMIT] Window Seq #348..#349 (cwnd reset to 1 MSS)
+[REORDER] Seq #349 delayed behind Seq #350
+[TIMEOUT] Seq #350 -> [RETRANSMIT] Window Seq #350..#351 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #355 -> [RETRANSMIT] Window Seq #355..#356 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #356 -> [RETRANSMIT] Window Seq #356..#357 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #357 -> [RETRANSMIT] Window Seq #357..#358 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #358 -> [RETRANSMIT] Window Seq #358..#359 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #361 -> [RETRANSMIT] Window Seq #361..#362 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #362 -> [RETRANSMIT] Window Seq #362..#363 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #365 -> [RETRANSMIT] Window Seq #365..#366 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #368 -> [RETRANSMIT] Window Seq #368..#369 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #369 -> [RETRANSMIT] Window Seq #369..#370 (cwnd reset to 1 MSS)
+[REORDER] Seq #370 delayed behind Seq #371
+[TIMEOUT] Seq #371 -> [RETRANSMIT] Window Seq #371..#372 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #374 -> [RETRANSMIT] Window Seq #374..#375 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #375 -> [RETRANSMIT] Window Seq #375..#376 (cwnd reset to 1 MSS)
+[REORDER] Seq #381 delayed behind Seq #382
+[TIMEOUT] Seq #382 -> [RETRANSMIT] Window Seq #382..#384 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #383 -> [RETRANSMIT] Window Seq #383..#384 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #386 -> [RETRANSMIT] Window Seq #386..#387 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #389 -> [RETRANSMIT] Window Seq #389..#390 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #390 -> [RETRANSMIT] Window Seq #390..#391 (cwnd reset to 1 MSS)
+[REORDER] Seq #390 delayed behind Seq #391
+[TIMEOUT] Seq #391 -> [RETRANSMIT] Window Seq #391..#392 (cwnd reset to 1 MSS)
+[REORDER] Seq #391 delayed behind Seq #392
+[TIMEOUT] Seq #392 -> [RETRANSMIT] Window Seq #392..#393 (cwnd reset to 1 MSS)
+[REORDER] Seq #402 delayed behind Seq #403
+[TIMEOUT] Seq #403 -> [RETRANSMIT] Window Seq #403..#406 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #405 -> [RETRANSMIT] Window Seq #405..#406 (cwnd reset to 1 MSS)
+[REORDER] Seq #408 delayed behind Seq #409
+[TIMEOUT] Seq #409 -> [RETRANSMIT] Window Seq #409..#411 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #410 -> [RETRANSMIT] Window Seq #410..#411 (cwnd reset to 1 MSS)
+[REORDER] Seq #411 delayed behind Seq #412
+[TIMEOUT] Seq #412 -> [RETRANSMIT] Window Seq #412..#413 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #413 -> [RETRANSMIT] Window Seq #413..#414 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #414 -> [RETRANSMIT] Window Seq #414..#415 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #415 -> [RETRANSMIT] Window Seq #415..#416 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #421 -> [RETRANSMIT] Window Seq #421..#423 (cwnd reset to 1 MSS)
+[REORDER] Seq #426 delayed behind Seq #427
+[TIMEOUT] Seq #427 -> [RETRANSMIT] Window Seq #427..#429 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #428 -> [RETRANSMIT] Window Seq #428..#429 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #429 -> [RETRANSMIT] Window Seq #429..#430 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #430 -> [RETRANSMIT] Window Seq #430..#431 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #431 -> [RETRANSMIT] Window Seq #431..#432 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #432 -> [RETRANSMIT] Window Seq #432..#433 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #433 -> [RETRANSMIT] Window Seq #433..#434 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #434 -> [RETRANSMIT] Window Seq #434..#435 (cwnd reset to 1 MSS)
+[REORDER] Seq #435 delayed behind Seq #436
+[TIMEOUT] Seq #436 -> [RETRANSMIT] Window Seq #436..#437 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #437 -> [RETRANSMIT] Window Seq #437..#438 (cwnd reset to 1 MSS)
+[REORDER] Seq #443 delayed behind Seq #444
+[TIMEOUT] Seq #442 -> [RETRANSMIT] Window Seq #442..#444 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #448 -> [RETRANSMIT] Window Seq #448..#450 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #449 -> [RETRANSMIT] Window Seq #449..#450 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #450 -> [RETRANSMIT] Window Seq #450..#451 (cwnd reset to 1 MSS)
+[REORDER] Seq #453 delayed behind Seq #454
+[TIMEOUT] Seq #454 -> [RETRANSMIT] Window Seq #454..#455 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #455 -> [RETRANSMIT] Window Seq #455..#456 (cwnd reset to 1 MSS)
+[REORDER] Seq #456 delayed behind Seq #457
+[TIMEOUT] Seq #457 -> [RETRANSMIT] Window Seq #457..#458 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #460 -> [RETRANSMIT] Window Seq #460..#461 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #461 -> [RETRANSMIT] Window Seq #461..#462 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #464 -> [RETRANSMIT] Window Seq #464..#465 (cwnd reset to 1 MSS)
+[REORDER] Seq #467 delayed behind Seq #468
+[TIMEOUT] Seq #468 -> [RETRANSMIT] Window Seq #468..#470 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #469 -> [RETRANSMIT] Window Seq #469..#470 (cwnd reset to 1 MSS)
+[REORDER] Seq #470 delayed behind Seq #471
+[TIMEOUT] Seq #471 -> [RETRANSMIT] Window Seq #471..#472 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #476 -> [RETRANSMIT] Window Seq #476..#477 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #477 -> [RETRANSMIT] Window Seq #477..#478 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #478 -> [RETRANSMIT] Window Seq #478..#479 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #481 -> [RETRANSMIT] Window Seq #481..#482 (cwnd reset to 1 MSS)
+[REORDER] Seq #482 delayed behind Seq #483
+[TIMEOUT] Seq #483 -> [RETRANSMIT] Window Seq #483..#484 (cwnd reset to 1 MSS)
+[REORDER] Seq #483 delayed behind Seq #484
+[TIMEOUT] Seq #484 -> [RETRANSMIT] Window Seq #484..#485 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #485 -> [RETRANSMIT] Window Seq #485..#486 (cwnd reset to 1 MSS)
+[REORDER] Seq #486 delayed behind Seq #487
+[TIMEOUT] Seq #487 -> [RETRANSMIT] Window Seq #487..#488 (cwnd reset to 1 MSS)
+[REORDER] Seq #488 delayed behind Seq #489
+[TIMEOUT] Seq #489 -> [RETRANSMIT] Window Seq #489..#490 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #490 -> [RETRANSMIT] Window Seq #490..#491 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #491 -> [RETRANSMIT] Window Seq #491..#492 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #494 -> [RETRANSMIT] Window Seq #494..#495 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #497 -> [RETRANSMIT] Window Seq #497..#498 (cwnd reset to 1 MSS)
+[REORDER] Seq #498 delayed behind Seq #499
+[TIMEOUT] Seq #499 -> [RETRANSMIT] Window Seq #499..#500 (cwnd reset to 1 MSS)
+[REORDER] Seq #505 delayed behind Seq #506
+[TIMEOUT] Seq #506 -> [RETRANSMIT] Window Seq #506..#508 (cwnd reset to 1 MSS)
+[REORDER] Seq #506 delayed behind Seq #507
+[TIMEOUT] Seq #507 -> [RETRANSMIT] Window Seq #507..#508 (cwnd reset to 1 MSS)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : gbn
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 1067 (Retransmissions: 555, FastRtx: 2, Timeouts: 262)
+Completion Time : 22.55 s
+Throughput      : 46.20 KiB/s | Goodput: 22.17 KiB/s
+Final EstRTT    : 23.5 ms | Final RTO: 45.4 ms
+Integrity       : MATCH
+
+==================== T7: send sample.bin gbn 0.05 0 15 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[TIMEOUT] Seq #3 -> [RETRANSMIT] Window Seq #3..#5 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #4 -> [RETRANSMIT] Window Seq #4..#5 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #9 -> [RETRANSMIT] Window Seq #9..#10 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #10 -> [RETRANSMIT] Window Seq #10..#11 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #13 -> [RETRANSMIT] Window Seq #13..#14 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #14 -> [RETRANSMIT] Window Seq #14..#15 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #15 -> [RETRANSMIT] Window Seq #15..#16 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #16 -> [RETRANSMIT] Window Seq #16..#17 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #19 -> [RETRANSMIT] Window Seq #19..#20 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #22 -> [RETRANSMIT] Window Seq #22..#23 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #27 -> [RETRANSMIT] Window Seq #27..#29 (cwnd reset to 1 MSS)
+[LOSS] Seq #31 dropped by channel
+[TIMEOUT] Seq #31 -> [RETRANSMIT] Window Seq #31..#33 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #33 -> [RETRANSMIT] Window Seq #33..#34 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #34 -> [RETRANSMIT] Window Seq #34..#35 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #35 -> [RETRANSMIT] Window Seq #35..#36 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #38 -> [RETRANSMIT] Window Seq #38..#39 (cwnd reset to 1 MSS)
+[LOSS] Seq #40 dropped by channel
+[TIMEOUT] Seq #40 -> [RETRANSMIT] Window Seq #40..#41 (cwnd reset to 1 MSS)
+[LOSS] Seq #42 dropped by channel
+[TIMEOUT] Seq #41 -> [RETRANSMIT] Window Seq #41..#42 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #44 -> [RETRANSMIT] Window Seq #44..#45 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #45 -> [RETRANSMIT] Window Seq #45..#46 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #46 -> [RETRANSMIT] Window Seq #46..#47 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #47 -> [RETRANSMIT] Window Seq #47..#48 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #50 -> [RETRANSMIT] Window Seq #50..#51 (cwnd reset to 1 MSS)
+[LOSS] Seq #50 dropped by channel
+[TIMEOUT] Seq #50 -> [RETRANSMIT] Window Seq #50..#51 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #51 -> [RETRANSMIT] Window Seq #51..#52 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #52 -> [RETRANSMIT] Window Seq #52..#53 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #53 -> [RETRANSMIT] Window Seq #53..#54 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #54 -> [RETRANSMIT] Window Seq #54..#55 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #55 -> [RETRANSMIT] Window Seq #55..#56 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #56 -> [RETRANSMIT] Window Seq #56..#57 (cwnd reset to 1 MSS)
+[LOSS] Seq #63 dropped by channel
+[TIMEOUT] Seq #63 -> [RETRANSMIT] Window Seq #63..#65 (cwnd reset to 1 MSS)
+[LOSS] Seq #68 dropped by channel
+[TIMEOUT] Seq #68 -> [RETRANSMIT] Window Seq #68..#70 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #69 -> [RETRANSMIT] Window Seq #69..#70 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #74 -> [RETRANSMIT] Window Seq #74..#75 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #75 -> [RETRANSMIT] Window Seq #75..#76 (cwnd reset to 1 MSS)
+[LOSS] Seq #79 dropped by channel
+[TIMEOUT] Seq #79 -> [RETRANSMIT] Window Seq #79..#80 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #80 -> [RETRANSMIT] Window Seq #80..#81 (cwnd reset to 1 MSS)
+[LOSS] Seq #84 dropped by channel
+[TIMEOUT] Seq #83 -> [RETRANSMIT] Window Seq #83..#84 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #84 -> [RETRANSMIT] Window Seq #84..#85 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #84 -> [RETRANSMIT] Window Seq #84..#85 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #86 -> [RETRANSMIT] Seq #86 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[LOSS] Seq #86 dropped by channel
+[TIMEOUT] Seq #87 -> [RETRANSMIT] Window Seq #87..#89 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #89 -> [RETRANSMIT] Window Seq #89..#90 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #90 -> [RETRANSMIT] Window Seq #90..#91 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #93 -> [RETRANSMIT] Window Seq #93..#94 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #94 -> [RETRANSMIT] Window Seq #94..#95 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #95 -> [RETRANSMIT] Window Seq #95..#96 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #96 -> [RETRANSMIT] Window Seq #96..#97 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #97 -> [RETRANSMIT] Window Seq #97..#98 (cwnd reset to 1 MSS)
+[LOSS] Seq #97 dropped by channel
+[TIMEOUT] Seq #97 -> [RETRANSMIT] Window Seq #97..#98 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #98 -> [RETRANSMIT] Window Seq #98..#99 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #99 -> [RETRANSMIT] Window Seq #99..#100 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #102 -> [RETRANSMIT] Window Seq #102..#103 (cwnd reset to 1 MSS)
+[LOSS] Seq #104 dropped by channel
+[TIMEOUT] Seq #103 -> [RETRANSMIT] Window Seq #103..#104 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #104 -> [RETRANSMIT] Window Seq #104..#105 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #105 -> [RETRANSMIT] Window Seq #105..#106 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #106 -> [RETRANSMIT] Window Seq #106..#107 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #107 -> [RETRANSMIT] Window Seq #107..#108 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #110 -> [RETRANSMIT] Window Seq #110..#111 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #113 -> [RETRANSMIT] Window Seq #113..#114 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #114 -> [RETRANSMIT] Window Seq #114..#115 (cwnd reset to 1 MSS)
+[LOSS] Seq #115 dropped by channel
+[TIMEOUT] Seq #115 -> [RETRANSMIT] Window Seq #115..#116 (cwnd reset to 1 MSS)
+[LOSS] Seq #117 dropped by channel
+[TIMEOUT] Seq #116 -> [RETRANSMIT] Window Seq #116..#117 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #117 -> [RETRANSMIT] Window Seq #117..#118 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #118 -> [RETRANSMIT] Window Seq #118..#119 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #119 -> [RETRANSMIT] Window Seq #119..#120 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #120 -> [RETRANSMIT] Window Seq #120..#121 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #125 -> [RETRANSMIT] Window Seq #125..#126 (cwnd reset to 1 MSS)
+[LOSS] Seq #129 dropped by channel
+[TIMEOUT] Seq #129 -> [RETRANSMIT] Window Seq #129..#130 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #130 -> [RETRANSMIT] Window Seq #130..#131 (cwnd reset to 1 MSS)
+[LOSS] Seq #132 dropped by channel
+[TIMEOUT] Seq #131 -> [RETRANSMIT] Window Seq #131..#132 (cwnd reset to 1 MSS)
+[LOSS] Seq #131 dropped by channel
+[TIMEOUT] Seq #131 -> [RETRANSMIT] Window Seq #131..#132 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #132 -> [RETRANSMIT] Window Seq #132..#133 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Window Seq #133..#134 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #134 -> [RETRANSMIT] Window Seq #134..#135 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #137 -> [RETRANSMIT] Window Seq #137..#138 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #146 -> [RETRANSMIT] Seq #146 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #146 -> [RETRANSMIT] Window Seq #146..#150 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #147 -> [RETRANSMIT] Seq #147 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[FAST_RTX] 3 dup ACKs for Seq #148 -> [RETRANSMIT] Seq #148 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #148 -> [RETRANSMIT] Window Seq #148..#151 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #150 -> [RETRANSMIT] Window Seq #150..#151 (cwnd reset to 1 MSS)
+[LOSS] Seq #152 dropped by channel
+[TIMEOUT] Seq #151 -> [RETRANSMIT] Window Seq #151..#152 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #152 -> [RETRANSMIT] Window Seq #152..#153 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #153 -> [RETRANSMIT] Window Seq #153..#154 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #154 -> [RETRANSMIT] Window Seq #154..#155 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #155 -> [RETRANSMIT] Window Seq #155..#156 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #156 -> [RETRANSMIT] Window Seq #156..#157 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #157 -> [RETRANSMIT] Window Seq #157..#158 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #158 -> [RETRANSMIT] Window Seq #158..#159 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #163 -> [RETRANSMIT] Window Seq #163..#165 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #164 -> [RETRANSMIT] Window Seq #164..#165 (cwnd reset to 1 MSS)
+[LOSS] Seq #164 dropped by channel
+[TIMEOUT] Seq #164 -> [RETRANSMIT] Window Seq #164..#165 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #167 -> [RETRANSMIT] Window Seq #167..#168 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #168 -> [RETRANSMIT] Window Seq #168..#169 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #173 -> [RETRANSMIT] Window Seq #173..#175 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #174 -> [RETRANSMIT] Window Seq #174..#175 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #175 -> [RETRANSMIT] Window Seq #175..#176 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #178 -> [RETRANSMIT] Window Seq #178..#179 (cwnd reset to 1 MSS)
+[LOSS] Seq #181 dropped by channel
+[TIMEOUT] Seq #181 -> [RETRANSMIT] Window Seq #181..#182 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #182 -> [RETRANSMIT] Window Seq #182..#183 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #183 -> [RETRANSMIT] Window Seq #183..#184 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #184 -> [RETRANSMIT] Window Seq #184..#185 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #189 -> [RETRANSMIT] Window Seq #189..#191 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #191 -> [RETRANSMIT] Window Seq #191..#192 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #192 -> [RETRANSMIT] Window Seq #192..#193 (cwnd reset to 1 MSS)
+[LOSS] Seq #194 dropped by channel
+[TIMEOUT] Seq #194 -> [RETRANSMIT] Window Seq #194..#195 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #195 -> [RETRANSMIT] Window Seq #195..#196 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #196 -> [RETRANSMIT] Window Seq #196..#197 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #202 -> [RETRANSMIT] Window Seq #202..#204 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #204 -> [RETRANSMIT] Window Seq #204..#205 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #210 -> [RETRANSMIT] Window Seq #210..#212 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #211 -> [RETRANSMIT] Window Seq #211..#212 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #212 -> [RETRANSMIT] Window Seq #212..#213 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #213 -> [RETRANSMIT] Window Seq #213..#214 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #214 -> [RETRANSMIT] Window Seq #214..#215 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #215 -> [RETRANSMIT] Window Seq #215..#216 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #218 -> [RETRANSMIT] Window Seq #218..#219 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #219 -> [RETRANSMIT] Window Seq #219..#220 (cwnd reset to 1 MSS)
+[LOSS] Seq #220 dropped by channel
+[TIMEOUT] Seq #220 -> [RETRANSMIT] Window Seq #220..#221 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #221 -> [RETRANSMIT] Window Seq #221..#222 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #222 -> [RETRANSMIT] Window Seq #222..#223 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #223 -> [RETRANSMIT] Window Seq #223..#224 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #224 -> [RETRANSMIT] Window Seq #224..#225 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #229 -> [RETRANSMIT] Window Seq #229..#230 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #230 -> [RETRANSMIT] Window Seq #230..#231 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #231 -> [RETRANSMIT] Window Seq #231..#232 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #238 -> [RETRANSMIT] Window Seq #238..#240 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #239 -> [RETRANSMIT] Window Seq #239..#240 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #240 -> [RETRANSMIT] Window Seq #240..#241 (cwnd reset to 1 MSS)
+[LOSS] Seq #242 dropped by channel
+[TIMEOUT] Seq #242 -> [RETRANSMIT] Window Seq #242..#243 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #243 -> [RETRANSMIT] Window Seq #243..#244 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #244 -> [RETRANSMIT] Window Seq #244..#245 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #247 -> [RETRANSMIT] Window Seq #247..#248 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #250 -> [RETRANSMIT] Window Seq #250..#251 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #257 -> [RETRANSMIT] Window Seq #257..#259 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #258 -> [RETRANSMIT] Window Seq #258..#259 (cwnd reset to 1 MSS)
+[LOSS] Seq #260 dropped by channel
+[TIMEOUT] Seq #260 -> [RETRANSMIT] Window Seq #260..#261 (cwnd reset to 1 MSS)
+[LOSS] Seq #261 dropped by channel
+[TIMEOUT] Seq #261 -> [RETRANSMIT] Window Seq #261..#262 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #262 -> [RETRANSMIT] Window Seq #262..#263 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #263 -> [RETRANSMIT] Window Seq #263..#264 (cwnd reset to 1 MSS)
+[LOSS] Seq #263 dropped by channel
+[TIMEOUT] Seq #263 -> [RETRANSMIT] Window Seq #263..#264 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #264 -> [RETRANSMIT] Window Seq #264..#265 (cwnd reset to 1 MSS)
+[LOSS] Seq #266 dropped by channel
+[TIMEOUT] Seq #266 -> [RETRANSMIT] Window Seq #266..#267 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #267 -> [RETRANSMIT] Window Seq #267..#268 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #270 -> [RETRANSMIT] Window Seq #270..#271 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #271 -> [RETRANSMIT] Window Seq #271..#272 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #272 -> [RETRANSMIT] Window Seq #272..#273 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #273 -> [RETRANSMIT] Window Seq #273..#274 (cwnd reset to 1 MSS)
+[LOSS] Seq #274 dropped by channel
+[TIMEOUT] Seq #274 -> [RETRANSMIT] Window Seq #274..#275 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #275 -> [RETRANSMIT] Window Seq #275..#276 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #280 -> [RETRANSMIT] Window Seq #280..#281 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #291 -> [RETRANSMIT] Seq #291 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #291 -> [RETRANSMIT] Window Seq #291..#295 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #294 -> [RETRANSMIT] Window Seq #294..#296 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #296 -> [RETRANSMIT] Window Seq #296..#297 (cwnd reset to 1 MSS)
+[LOSS] Seq #297 dropped by channel
+[TIMEOUT] Seq #297 -> [RETRANSMIT] Window Seq #297..#298 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #298 -> [RETRANSMIT] Window Seq #298..#299 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #301 -> [RETRANSMIT] Window Seq #301..#302 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #302 -> [RETRANSMIT] Window Seq #302..#303 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #303 -> [RETRANSMIT] Window Seq #303..#304 (cwnd reset to 1 MSS)
+[LOSS] Seq #303 dropped by channel
+[TIMEOUT] Seq #303 -> [RETRANSMIT] Window Seq #303..#304 (cwnd reset to 1 MSS)
+[LOSS] Seq #303 dropped by channel
+[TIMEOUT] Seq #303 -> [RETRANSMIT] Window Seq #303..#304 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #304 -> [RETRANSMIT] Window Seq #304..#305 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #305 -> [RETRANSMIT] Window Seq #305..#306 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #308 -> [RETRANSMIT] Window Seq #308..#309 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #311 -> [RETRANSMIT] Window Seq #311..#312 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #314 -> [RETRANSMIT] Window Seq #314..#315 (cwnd reset to 1 MSS)
+[LOSS] Seq #315 dropped by channel
+[TIMEOUT] Seq #315 -> [RETRANSMIT] Window Seq #315..#316 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #316 -> [RETRANSMIT] Window Seq #316..#317 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #317 -> [RETRANSMIT] Window Seq #317..#318 (cwnd reset to 1 MSS)
+[LOSS] Seq #318 dropped by channel
+[TIMEOUT] Seq #318 -> [RETRANSMIT] Window Seq #318..#319 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #319 -> [RETRANSMIT] Window Seq #319..#320 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #320 -> [RETRANSMIT] Window Seq #320..#321 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #326 -> [RETRANSMIT] Window Seq #326..#328 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #327 -> [RETRANSMIT] Window Seq #327..#328 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #328 -> [RETRANSMIT] Window Seq #328..#329 (cwnd reset to 1 MSS)
+[LOSS] Seq #334 dropped by channel
+[TIMEOUT] Seq #334 -> [RETRANSMIT] Window Seq #334..#336 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #338 -> [RETRANSMIT] Window Seq #338..#339 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #339 -> [RETRANSMIT] Window Seq #339..#340 (cwnd reset to 1 MSS)
+[LOSS] Seq #339 dropped by channel
+[TIMEOUT] Seq #339 -> [RETRANSMIT] Window Seq #339..#340 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #340 -> [RETRANSMIT] Window Seq #340..#341 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #341 -> [RETRANSMIT] Window Seq #341..#342 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #344 -> [RETRANSMIT] Window Seq #344..#345 (cwnd reset to 1 MSS)
+[LOSS] Seq #345 dropped by channel
+[TIMEOUT] Seq #345 -> [RETRANSMIT] Window Seq #345..#346 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #346 -> [RETRANSMIT] Window Seq #346..#347 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #349 -> [RETRANSMIT] Window Seq #349..#350 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #350 -> [RETRANSMIT] Window Seq #350..#351 (cwnd reset to 1 MSS)
+[LOSS] Seq #353 dropped by channel
+[TIMEOUT] Seq #353 -> [RETRANSMIT] Window Seq #353..#354 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #360 -> [RETRANSMIT] Window Seq #360..#362 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #360 -> [RETRANSMIT] Seq #360 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #361 -> [RETRANSMIT] Window Seq #361..#363 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #363 -> [RETRANSMIT] Window Seq #363..#364 (cwnd reset to 1 MSS)
+[LOSS] Seq #364 dropped by channel
+[TIMEOUT] Seq #364 -> [RETRANSMIT] Window Seq #364..#365 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #365 -> [RETRANSMIT] Window Seq #365..#366 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #366 -> [RETRANSMIT] Window Seq #366..#367 (cwnd reset to 1 MSS)
+[LOSS] Seq #367 dropped by channel
+[TIMEOUT] Seq #367 -> [RETRANSMIT] Window Seq #367..#368 (cwnd reset to 1 MSS)
+[LOSS] Seq #368 dropped by channel
+[TIMEOUT] Seq #368 -> [RETRANSMIT] Window Seq #368..#369 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #369 -> [RETRANSMIT] Window Seq #369..#370 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #370 -> [RETRANSMIT] Window Seq #370..#371 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #373 -> [RETRANSMIT] Window Seq #373..#374 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #374 -> [RETRANSMIT] Window Seq #374..#375 (cwnd reset to 1 MSS)
+[LOSS] Seq #376 dropped by channel
+[TIMEOUT] Seq #376 -> [RETRANSMIT] Window Seq #376..#377 (cwnd reset to 1 MSS)
+[LOSS] Seq #382 dropped by channel
+[TIMEOUT] Seq #382 -> [RETRANSMIT] Window Seq #382..#383 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #383 -> [RETRANSMIT] Window Seq #383..#384 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #384 -> [RETRANSMIT] Window Seq #384..#385 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #384 -> [RETRANSMIT] Window Seq #384..#385 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #388 -> [RETRANSMIT] Window Seq #388..#389 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #389 -> [RETRANSMIT] Window Seq #389..#390 (cwnd reset to 1 MSS)
+[LOSS] Seq #389 dropped by channel
+[TIMEOUT] Seq #389 -> [RETRANSMIT] Window Seq #389..#390 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #394 -> [RETRANSMIT] Window Seq #394..#395 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #395 -> [RETRANSMIT] Window Seq #395..#396 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #396 -> [RETRANSMIT] Window Seq #396..#397 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #397 -> [RETRANSMIT] Window Seq #397..#398 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #398 -> [RETRANSMIT] Window Seq #398..#399 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #399 -> [RETRANSMIT] Window Seq #399..#400 (cwnd reset to 1 MSS)
+[LOSS] Seq #401 dropped by channel
+[TIMEOUT] Seq #401 -> [RETRANSMIT] Window Seq #401..#402 (cwnd reset to 1 MSS)
+[LOSS] Seq #402 dropped by channel
+[TIMEOUT] Seq #402 -> [RETRANSMIT] Window Seq #402..#403 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #402 -> [RETRANSMIT] Window Seq #402..#403 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #404 -> [RETRANSMIT] Seq #404 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[FAST_RTX] 3 dup ACKs for Seq #405 -> [RETRANSMIT] Seq #405 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #405 -> [RETRANSMIT] Window Seq #405..#408 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #410 -> [RETRANSMIT] Window Seq #410..#412 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #411 -> [RETRANSMIT] Window Seq #411..#412 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #412 -> [RETRANSMIT] Window Seq #412..#413 (cwnd reset to 1 MSS)
+[LOSS] Seq #416 dropped by channel
+[TIMEOUT] Seq #416 -> [RETRANSMIT] Window Seq #416..#417 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #417 -> [RETRANSMIT] Window Seq #417..#418 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #418 -> [RETRANSMIT] Window Seq #418..#419 (cwnd reset to 1 MSS)
+[LOSS] Seq #420 dropped by channel
+[TIMEOUT] Seq #419 -> [RETRANSMIT] Window Seq #419..#420 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #420 -> [RETRANSMIT] Window Seq #420..#421 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #423 -> [RETRANSMIT] Window Seq #423..#424 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #424 -> [RETRANSMIT] Window Seq #424..#425 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #425 -> [RETRANSMIT] Window Seq #425..#426 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #428 -> [RETRANSMIT] Window Seq #428..#429 (cwnd reset to 1 MSS)
+[LOSS] Seq #430 dropped by channel
+[TIMEOUT] Seq #430 -> [RETRANSMIT] Window Seq #430..#431 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #431 -> [RETRANSMIT] Window Seq #431..#432 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #432 -> [RETRANSMIT] Window Seq #432..#433 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #433 -> [RETRANSMIT] Window Seq #433..#434 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #440 -> [RETRANSMIT] Window Seq #440..#442 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #441 -> [RETRANSMIT] Window Seq #441..#442 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #442 -> [RETRANSMIT] Window Seq #442..#443 (cwnd reset to 1 MSS)
+[LOSS] Seq #448 dropped by channel
+[TIMEOUT] Seq #448 -> [RETRANSMIT] Window Seq #448..#450 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #449 -> [RETRANSMIT] Window Seq #449..#450 (cwnd reset to 1 MSS)
+[LOSS] Seq #450 dropped by channel
+[TIMEOUT] Seq #450 -> [RETRANSMIT] Window Seq #450..#451 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #459 -> [RETRANSMIT] Seq #459 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #459 -> [RETRANSMIT] Window Seq #459..#463 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #461 -> [RETRANSMIT] Seq #461 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[LOSS] Seq #461 dropped by channel
+[TIMEOUT] Seq #462 -> [RETRANSMIT] Window Seq #462..#464 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #462 -> [RETRANSMIT] Window Seq #462..#464 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #468 -> [RETRANSMIT] Window Seq #468..#470 (cwnd reset to 1 MSS)
+[LOSS] Seq #468 dropped by channel
+[TIMEOUT] Seq #468 -> [RETRANSMIT] Window Seq #468..#470 (cwnd reset to 1 MSS)
+[LOSS] Seq #470 dropped by channel
+[TIMEOUT] Seq #469 -> [RETRANSMIT] Window Seq #469..#470 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #470 -> [RETRANSMIT] Window Seq #470..#471 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #473 -> [RETRANSMIT] Window Seq #473..#474 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #474 -> [RETRANSMIT] Window Seq #474..#475 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #474 -> [RETRANSMIT] Window Seq #474..#475 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#482 (cwnd reset to 1 MSS)
+[LOSS] Seq #485 dropped by channel
+[TIMEOUT] Seq #484 -> [RETRANSMIT] Window Seq #484..#485 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #487 -> [RETRANSMIT] Window Seq #487..#488 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #488 -> [RETRANSMIT] Window Seq #488..#489 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #491 -> [RETRANSMIT] Window Seq #491..#492 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #494 -> [RETRANSMIT] Window Seq #494..#495 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #495 -> [RETRANSMIT] Window Seq #495..#496 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #496 -> [RETRANSMIT] Window Seq #496..#497 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #497 -> [RETRANSMIT] Window Seq #497..#498 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #498 -> [RETRANSMIT] Window Seq #498..#499 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #499 -> [RETRANSMIT] Window Seq #499..#500 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #499 -> [RETRANSMIT] Window Seq #499..#500 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #501 -> [RETRANSMIT] Window Seq #501..#502 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #504 -> [RETRANSMIT] Window Seq #504..#505 (cwnd reset to 1 MSS)
+[LOSS] Seq #504 dropped by channel
+[TIMEOUT] Seq #504 -> [RETRANSMIT] Window Seq #504..#505 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #505 -> [RETRANSMIT] Window Seq #505..#506 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #508 -> [RETRANSMIT] Window Seq #508..#509 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #509 -> [RETRANSMIT] Window Seq #509..#510 (cwnd reset to 1 MSS)
+[LOSS] Seq #510 dropped by channel
+[TIMEOUT] Seq #510 -> [RETRANSMIT] Window Seq #510..#511 (cwnd reset to 1 MSS)
+[LOSS] Seq #511 dropped by channel
+[TIMEOUT] Seq #511 -> [RETRANSMIT] Window Seq #511..#512 (cwnd reset to 1 MSS)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : gbn
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 1093 (Retransmissions: 581, FastRtx: 10, Timeouts: 266)
+Completion Time : 20.95 s
+Throughput      : 50.94 KiB/s | Goodput: 23.86 KiB/s
+Final EstRTT    : 30.5 ms | Final RTO: 32.7 ms
+Integrity       : MATCH
+
+==================== T8: plot ====================
+Congestion control chart saved to cwnd_plot.png
+
+==================== T10: send missing.bin gbn 0 0 0 0 ====================
+Mode            : gbn
+Status          : INVALID_INPUT
+File            : missing.bin
+Packets Sent    : -
+Completion Time : -
+Throughput      : - | Goodput: -
+Final EstRTT    : - | Final RTO: -
+Integrity       : -
+
+==================== B2: send sample.bin sr 0.05 0 20 0 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[LOSS] Seq #8 dropped by channel
+[LOSS] Seq #10 dropped by channel
+[TIMEOUT] Seq #8 -> [RETRANSMIT] Only Seq #8
+[TIMEOUT] Seq #10 -> [RETRANSMIT] Only Seq #10
+[LOSS] Seq #48 dropped by channel
+[TIMEOUT] Seq #48 -> [RETRANSMIT] Only Seq #48
+[TIMEOUT] Seq #48 -> [RETRANSMIT] Only Seq #48
+[LOSS] Seq #62 dropped by channel
+[TIMEOUT] Seq #62 -> [RETRANSMIT] Only Seq #62
+[LOSS] Seq #84 dropped by channel
+[TIMEOUT] Seq #84 -> [RETRANSMIT] Only Seq #84
+[LOSS] Seq #97 dropped by channel
+[TIMEOUT] Seq #97 -> [RETRANSMIT] Only Seq #97
+[LOSS] Seq #113 dropped by channel
+[LOSS] Seq #115 dropped by channel
+[TIMEOUT] Seq #113 -> [RETRANSMIT] Only Seq #113
+[TIMEOUT] Seq #115 -> [RETRANSMIT] Only Seq #115
+[LOSS] Seq #119 dropped by channel
+[TIMEOUT] Seq #119 -> [RETRANSMIT] Only Seq #119
+[LOSS] Seq #124 dropped by channel
+[TIMEOUT] Seq #124 -> [RETRANSMIT] Only Seq #124
+[LOSS] Seq #133 dropped by channel
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Only Seq #133
+[TIMEOUT] Seq #144 -> [RETRANSMIT] Only Seq #144
+[LOSS] Seq #181 dropped by channel
+[TIMEOUT] Seq #181 -> [RETRANSMIT] Only Seq #181
+[TIMEOUT] Seq #210 -> [RETRANSMIT] Only Seq #210
+[LOSS] Seq #226 dropped by channel
+[LOSS] Seq #227 dropped by channel
+[TIMEOUT] Seq #226 -> [RETRANSMIT] Only Seq #226
+[TIMEOUT] Seq #227 -> [RETRANSMIT] Only Seq #227
+[LOSS] Seq #255 dropped by channel
+[TIMEOUT] Seq #255 -> [RETRANSMIT] Only Seq #255
+[LOSS] Seq #362 dropped by channel
+[LOSS] Seq #369 dropped by channel
+[LOSS] Seq #375 dropped by channel
+[TIMEOUT] Seq #362 -> [RETRANSMIT] Only Seq #362
+[TIMEOUT] Seq #369 -> [RETRANSMIT] Only Seq #369
+[TIMEOUT] Seq #375 -> [RETRANSMIT] Only Seq #375
+[LOSS] Seq #378 dropped by channel
+[TIMEOUT] Seq #378 -> [RETRANSMIT] Only Seq #378
+[LOSS] Seq #385 dropped by channel
+[TIMEOUT] Seq #385 -> [RETRANSMIT] Only Seq #385
+[TIMEOUT] Seq #392 -> [RETRANSMIT] Only Seq #392
+[LOSS] Seq #409 dropped by channel
+[TIMEOUT] Seq #409 -> [RETRANSMIT] Only Seq #409
+[LOSS] Seq #417 dropped by channel
+[TIMEOUT] Seq #417 -> [RETRANSMIT] Only Seq #417
+[LOSS] Seq #441 dropped by channel
+[TIMEOUT] Seq #441 -> [RETRANSMIT] Only Seq #441
+[LOSS] Seq #476 dropped by channel
+[LOSS] Seq #477 dropped by channel
+[LOSS] Seq #482 dropped by channel
+[TIMEOUT] Seq #476 -> [RETRANSMIT] Only Seq #476
+[TIMEOUT] Seq #477 -> [RETRANSMIT] Only Seq #477
+[TIMEOUT] Seq #482 -> [RETRANSMIT] Only Seq #482
+[LOSS] Seq #497 dropped by channel
+[LOSS] Seq #501 dropped by channel
+[TIMEOUT] Seq #497 -> [RETRANSMIT] Only Seq #497
+[TIMEOUT] Seq #501 -> [RETRANSMIT] Only Seq #501
+[LOSS] Seq #502 dropped by channel
+[TIMEOUT] Seq #502 -> [RETRANSMIT] Only Seq #502
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : sr
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 545 (Retransmissions: 33, FastRtx: 0, Timeouts: 33)
+Completion Time : 4.96 s
+Throughput      : 107.24 KiB/s | Goodput: 100.74 KiB/s
+Final EstRTT    : 40.6 ms | Final RTO: 41.7 ms
+Integrity       : MATCH
+
+==================== B3: compare_cc sample.bin 0.03 20 ====================
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[LOSS] Seq #2 dropped by channel
+[TIMEOUT] Seq #2 -> [RETRANSMIT] Window Seq #2..#3 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #5 -> [RETRANSMIT] Window Seq #5..#6 (cwnd reset to 1 MSS)
+[LOSS] Seq #6 dropped by channel
+[TIMEOUT] Seq #6 -> [RETRANSMIT] Window Seq #6..#7 (cwnd reset to 1 MSS)
+[LOSS] Seq #7 dropped by channel
+[TIMEOUT] Seq #7 -> [RETRANSMIT] Window Seq #7..#8 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #8 -> [RETRANSMIT] Window Seq #8..#9 (cwnd reset to 1 MSS)
+[LOSS] Seq #10 dropped by channel
+[TIMEOUT] Seq #9 -> [RETRANSMIT] Window Seq #9..#10 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #12 -> [RETRANSMIT] Window Seq #12..#13 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #13 -> [RETRANSMIT] Window Seq #13..#14 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #20 -> [RETRANSMIT] Window Seq #20..#22 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #21 -> [RETRANSMIT] Window Seq #21..#22 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #26 -> [RETRANSMIT] Window Seq #26..#28 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #28 -> [RETRANSMIT] Window Seq #28..#29 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #29 -> [RETRANSMIT] Window Seq #29..#30 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #30 -> [RETRANSMIT] Window Seq #30..#31 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #31 -> [RETRANSMIT] Window Seq #31..#32 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #34 -> [RETRANSMIT] Window Seq #34..#35 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #35 -> [RETRANSMIT] Window Seq #35..#36 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #36 -> [RETRANSMIT] Window Seq #36..#37 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #37 -> [RETRANSMIT] Window Seq #37..#38 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #38 -> [RETRANSMIT] Window Seq #38..#39 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #41 -> [RETRANSMIT] Window Seq #41..#42 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #42 -> [RETRANSMIT] Window Seq #42..#43 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #43 -> [RETRANSMIT] Window Seq #43..#44 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #44 -> [RETRANSMIT] Window Seq #44..#45 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #47 -> [RETRANSMIT] Window Seq #47..#48 (cwnd reset to 1 MSS)
+[LOSS] Seq #49 dropped by channel
+[TIMEOUT] Seq #48 -> [RETRANSMIT] Window Seq #48..#49 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #49 -> [RETRANSMIT] Window Seq #49..#50 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #52 -> [RETRANSMIT] Window Seq #52..#53 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #55 -> [RETRANSMIT] Window Seq #55..#56 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #56 -> [RETRANSMIT] Window Seq #56..#57 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #57 -> [RETRANSMIT] Window Seq #57..#58 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #59 -> [RETRANSMIT] Window Seq #59..#60 (cwnd reset to 1 MSS)
+[LOSS] Seq #59 dropped by channel
+[LOSS] Seq #61 dropped by channel
+[TIMEOUT] Seq #61 -> [RETRANSMIT] Window Seq #61..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #64 -> [RETRANSMIT] Window Seq #64..#65 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #67 -> [RETRANSMIT] Window Seq #67..#68 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #68 -> [RETRANSMIT] Window Seq #68..#69 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #71 -> [RETRANSMIT] Window Seq #71..#72 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #72 -> [RETRANSMIT] Window Seq #72..#73 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #73 -> [RETRANSMIT] Window Seq #73..#74 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #85 -> [RETRANSMIT] Seq #85 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #86 -> [RETRANSMIT] Window Seq #86..#89 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #89 -> [RETRANSMIT] Window Seq #89..#90 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #92 -> [RETRANSMIT] Window Seq #92..#93 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #105 -> [RETRANSMIT] Window Seq #105..#108 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #105 -> [RETRANSMIT] Seq #105 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[FAST_RTX] 3 dup ACKs for Seq #116 -> [RETRANSMIT] Seq #116 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #116 -> [RETRANSMIT] Window Seq #116..#120 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #117 -> [RETRANSMIT] Seq #117 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #118 -> [RETRANSMIT] Window Seq #118..#120 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #119 -> [RETRANSMIT] Window Seq #119..#120 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #120 -> [RETRANSMIT] Window Seq #120..#121 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #121 -> [RETRANSMIT] Window Seq #121..#122 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #122 -> [RETRANSMIT] Window Seq #122..#123 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #124 -> [RETRANSMIT] Window Seq #124..#125 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #133 -> [RETRANSMIT] Seq #133 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Window Seq #133..#137 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #136 -> [RETRANSMIT] Window Seq #136..#138 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #137 -> [RETRANSMIT] Window Seq #137..#138 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #138 -> [RETRANSMIT] Window Seq #138..#139 (cwnd reset to 1 MSS)
+[LOSS] Seq #143 dropped by channel
+[TIMEOUT] Seq #143 -> [RETRANSMIT] Window Seq #143..#144 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #144 -> [RETRANSMIT] Window Seq #144..#145 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #145 -> [RETRANSMIT] Window Seq #145..#146 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #146 -> [RETRANSMIT] Window Seq #146..#147 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #149 -> [RETRANSMIT] Window Seq #149..#150 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #152 -> [RETRANSMIT] Window Seq #152..#153 (cwnd reset to 1 MSS)
+[LOSS] Seq #152 dropped by channel
+[TIMEOUT] Seq #152 -> [RETRANSMIT] Window Seq #152..#153 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #153 -> [RETRANSMIT] Window Seq #153..#154 (cwnd reset to 1 MSS)
+[LOSS] Seq #155 dropped by channel
+[TIMEOUT] Seq #154 -> [RETRANSMIT] Window Seq #154..#155 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #155 -> [RETRANSMIT] Window Seq #155..#156 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #158 -> [RETRANSMIT] Window Seq #158..#159 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #159 -> [RETRANSMIT] Window Seq #159..#160 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #162 -> [RETRANSMIT] Window Seq #162..#163 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #165 -> [RETRANSMIT] Window Seq #165..#166 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #166 -> [RETRANSMIT] Window Seq #166..#167 (cwnd reset to 1 MSS)
+[LOSS] Seq #168 dropped by channel
+[TIMEOUT] Seq #167 -> [RETRANSMIT] Window Seq #167..#168 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #168 -> [RETRANSMIT] Window Seq #168..#169 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #169 -> [RETRANSMIT] Window Seq #169..#170 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #170 -> [RETRANSMIT] Window Seq #170..#171 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #171 -> [RETRANSMIT] Window Seq #171..#172 (cwnd reset to 1 MSS)
+[LOSS] Seq #176 dropped by channel
+[TIMEOUT] Seq #176 -> [RETRANSMIT] Window Seq #176..#178 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #177 -> [RETRANSMIT] Window Seq #177..#178 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #178 -> [RETRANSMIT] Window Seq #178..#179 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #181 -> [RETRANSMIT] Window Seq #181..#182 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #184 -> [RETRANSMIT] Window Seq #184..#185 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #187 -> [RETRANSMIT] Window Seq #187..#188 (cwnd reset to 1 MSS)
+[LOSS] Seq #189 dropped by channel
+[TIMEOUT] Seq #189 -> [RETRANSMIT] Window Seq #189..#190 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #190 -> [RETRANSMIT] Window Seq #190..#191 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #199 -> [RETRANSMIT] Seq #199 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #199 -> [RETRANSMIT] Window Seq #199..#203 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #200 -> [RETRANSMIT] Seq #200 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #201 -> [RETRANSMIT] Window Seq #201..#203 (cwnd reset to 1 MSS)
+[LOSS] Seq #201 dropped by channel
+[TIMEOUT] Seq #201 -> [RETRANSMIT] Window Seq #201..#203 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #202 -> [RETRANSMIT] Window Seq #202..#203 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #203 -> [RETRANSMIT] Window Seq #203..#204 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #204 -> [RETRANSMIT] Window Seq #204..#205 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #207 -> [RETRANSMIT] Window Seq #207..#208 (cwnd reset to 1 MSS)
+[LOSS] Seq #211 dropped by channel
+[TIMEOUT] Seq #210 -> [RETRANSMIT] Window Seq #210..#211 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #213 -> [RETRANSMIT] Window Seq #213..#214 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #214 -> [RETRANSMIT] Window Seq #214..#215 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #215 -> [RETRANSMIT] Window Seq #215..#216 (cwnd reset to 1 MSS)
+[LOSS] Seq #215 dropped by channel
+[TIMEOUT] Seq #215 -> [RETRANSMIT] Window Seq #215..#216 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #218 -> [RETRANSMIT] Window Seq #218..#219 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #221 -> [RETRANSMIT] Window Seq #221..#222 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #226 -> [RETRANSMIT] Window Seq #226..#228 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #227 -> [RETRANSMIT] Window Seq #227..#228 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #228 -> [RETRANSMIT] Window Seq #228..#229 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #229 -> [RETRANSMIT] Window Seq #229..#230 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #230 -> [RETRANSMIT] Window Seq #230..#231 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #231 -> [RETRANSMIT] Window Seq #231..#232 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #232 -> [RETRANSMIT] Window Seq #232..#233 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #233 -> [RETRANSMIT] Window Seq #233..#234 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #234 -> [RETRANSMIT] Window Seq #234..#235 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #241 -> [RETRANSMIT] Window Seq #241..#243 (cwnd reset to 1 MSS)
+[LOSS] Seq #241 dropped by channel
+[TIMEOUT] Seq #241 -> [RETRANSMIT] Window Seq #241..#243 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #243 -> [RETRANSMIT] Window Seq #243..#244 (cwnd reset to 1 MSS)
+[LOSS] Seq #248 dropped by channel
+[TIMEOUT] Seq #248 -> [RETRANSMIT] Window Seq #248..#250 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #249 -> [RETRANSMIT] Window Seq #249..#250 (cwnd reset to 1 MSS)
+[LOSS] Seq #251 dropped by channel
+[TIMEOUT] Seq #250 -> [RETRANSMIT] Window Seq #250..#251 (cwnd reset to 1 MSS)
+[LOSS] Seq #252 dropped by channel
+[TIMEOUT] Seq #252 -> [RETRANSMIT] Window Seq #252..#253 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #253 -> [RETRANSMIT] Window Seq #253..#254 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #254 -> [RETRANSMIT] Window Seq #254..#255 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #255 -> [RETRANSMIT] Window Seq #255..#256 (cwnd reset to 1 MSS)
+[LOSS] Seq #258 dropped by channel
+[TIMEOUT] Seq #258 -> [RETRANSMIT] Window Seq #258..#259 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #259 -> [RETRANSMIT] Window Seq #259..#260 (cwnd reset to 1 MSS)
+[LOSS] Seq #264 dropped by channel
+[TIMEOUT] Seq #263 -> [RETRANSMIT] Window Seq #263..#264 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #273 -> [RETRANSMIT] Seq #273 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[LOSS] Seq #273 dropped by channel
+[TIMEOUT] Seq #273 -> [RETRANSMIT] Window Seq #273..#277 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #277 -> [RETRANSMIT] Window Seq #277..#279 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #279 -> [RETRANSMIT] Window Seq #279..#280 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #284 -> [RETRANSMIT] Window Seq #284..#285 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #285 -> [RETRANSMIT] Window Seq #285..#286 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #286 -> [RETRANSMIT] Window Seq #286..#287 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #287 -> [RETRANSMIT] Window Seq #287..#288 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #288 -> [RETRANSMIT] Window Seq #288..#289 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #293 -> [RETRANSMIT] Window Seq #293..#295 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #294 -> [RETRANSMIT] Window Seq #294..#295 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #295 -> [RETRANSMIT] Window Seq #295..#296 (cwnd reset to 1 MSS)
+[LOSS] Seq #295 dropped by channel
+[TIMEOUT] Seq #295 -> [RETRANSMIT] Window Seq #295..#296 (cwnd reset to 1 MSS)
+[LOSS] Seq #302 dropped by channel
+[TIMEOUT] Seq #302 -> [RETRANSMIT] Window Seq #302..#304 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #304 -> [RETRANSMIT] Window Seq #304..#305 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #309 -> [RETRANSMIT] Window Seq #309..#311 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #315 -> [RETRANSMIT] Window Seq #315..#317 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #316 -> [RETRANSMIT] Window Seq #316..#317 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #319 -> [RETRANSMIT] Window Seq #319..#320 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #320 -> [RETRANSMIT] Window Seq #320..#321 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #321 -> [RETRANSMIT] Window Seq #321..#322 (cwnd reset to 1 MSS)
+[LOSS] Seq #322 dropped by channel
+[TIMEOUT] Seq #322 -> [RETRANSMIT] Window Seq #322..#323 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #325 -> [RETRANSMIT] Window Seq #325..#326 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #331 -> [RETRANSMIT] Window Seq #331..#333 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #335 -> [RETRANSMIT] Window Seq #335..#336 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #338 -> [RETRANSMIT] Window Seq #338..#339 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #343 -> [RETRANSMIT] Window Seq #343..#344 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #348 -> [RETRANSMIT] Window Seq #348..#350 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #349 -> [RETRANSMIT] Window Seq #349..#350 (cwnd reset to 1 MSS)
+[LOSS] Seq #351 dropped by channel
+[TIMEOUT] Seq #351 -> [RETRANSMIT] Window Seq #351..#352 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #354 -> [RETRANSMIT] Window Seq #354..#355 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #361 -> [RETRANSMIT] Window Seq #361..#363 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #365 -> [RETRANSMIT] Window Seq #365..#366 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #368 -> [RETRANSMIT] Window Seq #368..#369 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #375 -> [RETRANSMIT] Window Seq #375..#377 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #376 -> [RETRANSMIT] Window Seq #376..#377 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #379 -> [RETRANSMIT] Window Seq #379..#380 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #384 -> [RETRANSMIT] Window Seq #384..#386 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #386 -> [RETRANSMIT] Window Seq #386..#387 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #387 -> [RETRANSMIT] Window Seq #387..#388 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #388 -> [RETRANSMIT] Window Seq #388..#389 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #391 -> [RETRANSMIT] Window Seq #391..#392 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #392 -> [RETRANSMIT] Window Seq #392..#393 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #395 -> [RETRANSMIT] Window Seq #395..#396 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #396 -> [RETRANSMIT] Window Seq #396..#397 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #397 -> [RETRANSMIT] Window Seq #397..#398 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #398 -> [RETRANSMIT] Window Seq #398..#399 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #399 -> [RETRANSMIT] Window Seq #399..#400 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #400 -> [RETRANSMIT] Window Seq #400..#401 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #401 -> [RETRANSMIT] Window Seq #401..#402 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #402 -> [RETRANSMIT] Window Seq #402..#403 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #403 -> [RETRANSMIT] Window Seq #403..#404 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #406 -> [RETRANSMIT] Window Seq #406..#407 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #411 -> [RETRANSMIT] Window Seq #411..#413 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #412 -> [RETRANSMIT] Window Seq #412..#413 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #413 -> [RETRANSMIT] Window Seq #413..#414 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #414 -> [RETRANSMIT] Window Seq #414..#415 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #417 -> [RETRANSMIT] Window Seq #417..#418 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #420 -> [RETRANSMIT] Window Seq #420..#421 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #423 -> [RETRANSMIT] Window Seq #423..#424 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #424 -> [RETRANSMIT] Window Seq #424..#425 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #425 -> [RETRANSMIT] Window Seq #425..#426 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #426 -> [RETRANSMIT] Window Seq #426..#427 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #427 -> [RETRANSMIT] Window Seq #427..#428 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #428 -> [RETRANSMIT] Window Seq #428..#429 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #429 -> [RETRANSMIT] Window Seq #429..#430 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #430 -> [RETRANSMIT] Window Seq #430..#431 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #431 -> [RETRANSMIT] Window Seq #431..#432 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #434 -> [RETRANSMIT] Window Seq #434..#435 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #439 -> [RETRANSMIT] Window Seq #439..#440 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #442 -> [RETRANSMIT] Window Seq #442..#443 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #447 -> [RETRANSMIT] Window Seq #447..#448 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #450 -> [RETRANSMIT] Window Seq #450..#451 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #451 -> [RETRANSMIT] Window Seq #451..#452 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #452 -> [RETRANSMIT] Window Seq #452..#453 (cwnd reset to 1 MSS)
+[LOSS] Seq #453 dropped by channel
+[TIMEOUT] Seq #453 -> [RETRANSMIT] Window Seq #453..#454 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #454 -> [RETRANSMIT] Window Seq #454..#455 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #455 -> [RETRANSMIT] Window Seq #455..#456 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #460 -> [RETRANSMIT] Window Seq #460..#462 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #461 -> [RETRANSMIT] Window Seq #461..#462 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #466 -> [RETRANSMIT] Window Seq #466..#468 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #468 -> [RETRANSMIT] Window Seq #468..#469 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #469 -> [RETRANSMIT] Window Seq #469..#470 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #470 -> [RETRANSMIT] Window Seq #470..#471 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #475 -> [RETRANSMIT] Window Seq #475..#477 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #476 -> [RETRANSMIT] Window Seq #476..#477 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #479 -> [RETRANSMIT] Window Seq #479..#480 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#481 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#481 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #482 -> [RETRANSMIT] Window Seq #482..#483 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #483 -> [RETRANSMIT] Window Seq #483..#484 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #484 -> [RETRANSMIT] Window Seq #484..#485 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #485 -> [RETRANSMIT] Window Seq #485..#486 (cwnd reset to 1 MSS)
+[LOSS] Seq #488 dropped by channel
+[TIMEOUT] Seq #488 -> [RETRANSMIT] Window Seq #488..#489 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #493 -> [RETRANSMIT] Window Seq #493..#494 (cwnd reset to 1 MSS)
+[LOSS] Seq #494 dropped by channel
+[TIMEOUT] Seq #494 -> [RETRANSMIT] Window Seq #494..#495 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #495 -> [RETRANSMIT] Window Seq #495..#496 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #496 -> [RETRANSMIT] Window Seq #496..#497 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #497 -> [RETRANSMIT] Window Seq #497..#498 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #500 -> [RETRANSMIT] Window Seq #500..#501 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #503 -> [RETRANSMIT] Window Seq #503..#504 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #506 -> [RETRANSMIT] Window Seq #506..#507 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #507 -> [RETRANSMIT] Window Seq #507..#508 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #508 -> [RETRANSMIT] Window Seq #508..#509 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #509 -> [RETRANSMIT] Window Seq #509..#510 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #512 -> [RETRANSMIT] Window Seq #512..#512 (cwnd reset to 1 MSS)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[LOSS] Seq #2 dropped by channel
+[TIMEOUT] Seq #2 -> [RETRANSMIT] Window Seq #2..#3 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #5 -> [RETRANSMIT] Window Seq #5..#6 (cwnd reset to 1 MSS)
+[LOSS] Seq #6 dropped by channel
+[TIMEOUT] Seq #6 -> [RETRANSMIT] Window Seq #6..#7 (cwnd reset to 1 MSS)
+[LOSS] Seq #7 dropped by channel
+[TIMEOUT] Seq #7 -> [RETRANSMIT] Window Seq #7..#8 (cwnd reset to 1 MSS)
+[LOSS] Seq #12 dropped by channel
+[TIMEOUT] Seq #12 -> [RETRANSMIT] Window Seq #12..#14 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #13 -> [RETRANSMIT] Window Seq #13..#14 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #14 -> [RETRANSMIT] Window Seq #14..#15 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #17 -> [RETRANSMIT] Window Seq #17..#18 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #18 -> [RETRANSMIT] Window Seq #18..#19 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #19 -> [RETRANSMIT] Window Seq #19..#20 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #22 -> [RETRANSMIT] Window Seq #22..#23 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #23 -> [RETRANSMIT] Window Seq #23..#24 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #24 -> [RETRANSMIT] Window Seq #24..#25 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #27 -> [RETRANSMIT] Window Seq #27..#28 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #28 -> [RETRANSMIT] Window Seq #28..#29 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #29 -> [RETRANSMIT] Window Seq #29..#30 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #30 -> [RETRANSMIT] Window Seq #30..#31 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #31 -> [RETRANSMIT] Window Seq #31..#32 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #32 -> [RETRANSMIT] Window Seq #32..#33 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #33 -> [RETRANSMIT] Window Seq #33..#34 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #38 -> [RETRANSMIT] Window Seq #38..#39 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #39 -> [RETRANSMIT] Window Seq #39..#40 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #40 -> [RETRANSMIT] Window Seq #40..#41 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #41 -> [RETRANSMIT] Window Seq #41..#42 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #42 -> [RETRANSMIT] Window Seq #42..#43 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #43 -> [RETRANSMIT] Window Seq #43..#44 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #44 -> [RETRANSMIT] Window Seq #44..#45 (cwnd reset to 1 MSS)
+[LOSS] Seq #46 dropped by channel
+[TIMEOUT] Seq #45 -> [RETRANSMIT] Window Seq #45..#46 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #54 -> [RETRANSMIT] Seq #54 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #54 -> [RETRANSMIT] Window Seq #54..#57 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #57 -> [RETRANSMIT] Window Seq #57..#58 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #58 -> [RETRANSMIT] Window Seq #58..#59 (cwnd reset to 1 MSS)
+[LOSS] Seq #59 dropped by channel
+[TIMEOUT] Seq #59 -> [RETRANSMIT] Window Seq #59..#60 (cwnd reset to 1 MSS)
+[LOSS] Seq #59 dropped by channel
+[TIMEOUT] Seq #59 -> [RETRANSMIT] Window Seq #59..#60 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #60 -> [RETRANSMIT] Window Seq #60..#61 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #61 -> [RETRANSMIT] Window Seq #61..#62 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #62 -> [RETRANSMIT] Window Seq #62..#63 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #63 -> [RETRANSMIT] Window Seq #63..#64 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #70 -> [RETRANSMIT] Window Seq #70..#72 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #72 -> [RETRANSMIT] Window Seq #72..#73 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #73 -> [RETRANSMIT] Window Seq #73..#74 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #74 -> [RETRANSMIT] Window Seq #74..#75 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #75 -> [RETRANSMIT] Window Seq #75..#76 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #76 -> [RETRANSMIT] Window Seq #76..#77 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #79 -> [RETRANSMIT] Window Seq #79..#80 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #80 -> [RETRANSMIT] Window Seq #80..#81 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #81 -> [RETRANSMIT] Window Seq #81..#82 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #82 -> [RETRANSMIT] Window Seq #82..#83 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #83 -> [RETRANSMIT] Window Seq #83..#84 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #84 -> [RETRANSMIT] Window Seq #84..#85 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #90 -> [RETRANSMIT] Window Seq #90..#92 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #92 -> [RETRANSMIT] Window Seq #92..#93 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #93 -> [RETRANSMIT] Window Seq #93..#94 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #96 -> [RETRANSMIT] Window Seq #96..#97 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #96 -> [RETRANSMIT] Window Seq #96..#97 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #99 -> [RETRANSMIT] Window Seq #99..#100 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #100 -> [RETRANSMIT] Window Seq #100..#101 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #100 -> [RETRANSMIT] Window Seq #100..#101 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #104 -> [RETRANSMIT] Window Seq #104..#105 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #113 -> [RETRANSMIT] Seq #113 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #113 -> [RETRANSMIT] Window Seq #113..#116 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #115 -> [RETRANSMIT] Window Seq #115..#116 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #116 -> [RETRANSMIT] Window Seq #116..#117 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #117 -> [RETRANSMIT] Window Seq #117..#118 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #124 -> [RETRANSMIT] Window Seq #124..#126 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #125 -> [RETRANSMIT] Window Seq #125..#126 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #126 -> [RETRANSMIT] Window Seq #126..#127 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #127 -> [RETRANSMIT] Window Seq #127..#128 (cwnd reset to 1 MSS)
+[LOSS] Seq #128 dropped by channel
+[TIMEOUT] Seq #128 -> [RETRANSMIT] Window Seq #128..#129 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #129 -> [RETRANSMIT] Window Seq #129..#130 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #130 -> [RETRANSMIT] Window Seq #130..#131 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #131 -> [RETRANSMIT] Window Seq #131..#132 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #132 -> [RETRANSMIT] Window Seq #132..#133 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #133 -> [RETRANSMIT] Window Seq #133..#134 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #134 -> [RETRANSMIT] Window Seq #134..#135 (cwnd reset to 1 MSS)
+[LOSS] Seq #135 dropped by channel
+[TIMEOUT] Seq #135 -> [RETRANSMIT] Window Seq #135..#136 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #136 -> [RETRANSMIT] Window Seq #136..#137 (cwnd reset to 1 MSS)
+[LOSS] Seq #138 dropped by channel
+[TIMEOUT] Seq #137 -> [RETRANSMIT] Window Seq #137..#138 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #138 -> [RETRANSMIT] Window Seq #138..#139 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #143 -> [RETRANSMIT] Window Seq #143..#145 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #144 -> [RETRANSMIT] Window Seq #144..#145 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #145 -> [RETRANSMIT] Window Seq #145..#146 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #146 -> [RETRANSMIT] Window Seq #146..#147 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #149 -> [RETRANSMIT] Window Seq #149..#150 (cwnd reset to 1 MSS)
+[LOSS] Seq #150 dropped by channel
+[TIMEOUT] Seq #150 -> [RETRANSMIT] Window Seq #150..#151 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #155 -> [RETRANSMIT] Window Seq #155..#157 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #156 -> [RETRANSMIT] Window Seq #156..#157 (cwnd reset to 1 MSS)
+[LOSS] Seq #161 dropped by channel
+[TIMEOUT] Seq #161 -> [RETRANSMIT] Window Seq #161..#162 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #173 -> [RETRANSMIT] Seq #173 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #173 -> [RETRANSMIT] Window Seq #173..#176 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #175 -> [RETRANSMIT] Window Seq #175..#176 (cwnd reset to 1 MSS)
+[LOSS] Seq #178 dropped by channel
+[TIMEOUT] Seq #178 -> [RETRANSMIT] Window Seq #178..#179 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #183 -> [RETRANSMIT] Window Seq #183..#185 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #185 -> [RETRANSMIT] Window Seq #185..#186 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #190 -> [RETRANSMIT] Window Seq #190..#192 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #191 -> [RETRANSMIT] Window Seq #191..#192 (cwnd reset to 1 MSS)
+[LOSS] Seq #192 dropped by channel
+[TIMEOUT] Seq #192 -> [RETRANSMIT] Window Seq #192..#193 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #193 -> [RETRANSMIT] Window Seq #193..#194 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #194 -> [RETRANSMIT] Window Seq #194..#195 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #195 -> [RETRANSMIT] Window Seq #195..#196 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #196 -> [RETRANSMIT] Window Seq #196..#197 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #197 -> [RETRANSMIT] Window Seq #197..#198 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #198 -> [RETRANSMIT] Window Seq #198..#199 (cwnd reset to 1 MSS)
+[LOSS] Seq #199 dropped by channel
+[TIMEOUT] Seq #199 -> [RETRANSMIT] Window Seq #199..#200 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #200 -> [RETRANSMIT] Window Seq #200..#201 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #201 -> [RETRANSMIT] Window Seq #201..#202 (cwnd reset to 1 MSS)
+[LOSS] Seq #205 dropped by channel
+[TIMEOUT] Seq #204 -> [RETRANSMIT] Window Seq #204..#205 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #205 -> [RETRANSMIT] Window Seq #205..#206 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #206 -> [RETRANSMIT] Window Seq #206..#207 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #207 -> [RETRANSMIT] Window Seq #207..#208 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #210 -> [RETRANSMIT] Window Seq #210..#211 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #216 -> [RETRANSMIT] Window Seq #216..#218 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #217 -> [RETRANSMIT] Window Seq #217..#218 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #223 -> [RETRANSMIT] Window Seq #223..#225 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #229 -> [RETRANSMIT] Window Seq #229..#231 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #235 -> [RETRANSMIT] Window Seq #235..#237 (cwnd reset to 1 MSS)
+[LOSS] Seq #235 dropped by channel
+[FAST_RTX] 3 dup ACKs for Seq #235 -> [RETRANSMIT] Seq #235 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #235 -> [RETRANSMIT] Window Seq #235..#237 (cwnd reset to 1 MSS)
+[LOSS] Seq #243 dropped by channel
+[TIMEOUT] Seq #241 -> [RETRANSMIT] Window Seq #241..#243 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #242 -> [RETRANSMIT] Window Seq #242..#243 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #243 -> [RETRANSMIT] Window Seq #243..#244 (cwnd reset to 1 MSS)
+[LOSS] Seq #244 dropped by channel
+[TIMEOUT] Seq #244 -> [RETRANSMIT] Window Seq #244..#245 (cwnd reset to 1 MSS)
+[LOSS] Seq #245 dropped by channel
+[TIMEOUT] Seq #245 -> [RETRANSMIT] Window Seq #245..#246 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #246 -> [RETRANSMIT] Window Seq #246..#247 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #247 -> [RETRANSMIT] Window Seq #247..#248 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #248 -> [RETRANSMIT] Window Seq #248..#249 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #249 -> [RETRANSMIT] Window Seq #249..#250 (cwnd reset to 1 MSS)
+[LOSS] Seq #249 dropped by channel
+[TIMEOUT] Seq #249 -> [RETRANSMIT] Window Seq #249..#250 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #250 -> [RETRANSMIT] Window Seq #250..#251 (cwnd reset to 1 MSS)
+[LOSS] Seq #255 dropped by channel
+[TIMEOUT] Seq #255 -> [RETRANSMIT] Window Seq #255..#257 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #259 -> [RETRANSMIT] Window Seq #259..#260 (cwnd reset to 1 MSS)
+[LOSS] Seq #265 dropped by channel
+[TIMEOUT] Seq #265 -> [RETRANSMIT] Window Seq #265..#267 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #267 -> [RETRANSMIT] Window Seq #267..#268 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #268 -> [RETRANSMIT] Window Seq #268..#269 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #276 -> [RETRANSMIT] Window Seq #276..#278 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #277 -> [RETRANSMIT] Window Seq #277..#278 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #280 -> [RETRANSMIT] Window Seq #280..#281 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #283 -> [RETRANSMIT] Window Seq #283..#284 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #286 -> [RETRANSMIT] Window Seq #286..#287 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #287 -> [RETRANSMIT] Window Seq #287..#288 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #288 -> [RETRANSMIT] Window Seq #288..#289 (cwnd reset to 1 MSS)
+[LOSS] Seq #289 dropped by channel
+[TIMEOUT] Seq #289 -> [RETRANSMIT] Window Seq #289..#290 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #292 -> [RETRANSMIT] Window Seq #292..#293 (cwnd reset to 1 MSS)
+[LOSS] Seq #294 dropped by channel
+[TIMEOUT] Seq #293 -> [RETRANSMIT] Window Seq #293..#294 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #300 -> [RETRANSMIT] Window Seq #300..#302 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #301 -> [RETRANSMIT] Window Seq #301..#302 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #304 -> [RETRANSMIT] Window Seq #304..#305 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #305 -> [RETRANSMIT] Window Seq #305..#306 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #308 -> [RETRANSMIT] Window Seq #308..#309 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #309 -> [RETRANSMIT] Window Seq #309..#310 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #310 -> [RETRANSMIT] Window Seq #310..#311 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #311 -> [RETRANSMIT] Window Seq #311..#312 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #312 -> [RETRANSMIT] Window Seq #312..#313 (cwnd reset to 1 MSS)
+[LOSS] Seq #312 dropped by channel
+[TIMEOUT] Seq #312 -> [RETRANSMIT] Window Seq #312..#313 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #331 -> [RETRANSMIT] Seq #331 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #331 -> [RETRANSMIT] Window Seq #331..#335 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #332 -> [RETRANSMIT] Seq #332 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #334 -> [RETRANSMIT] Window Seq #334..#335 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #339 -> [RETRANSMIT] Window Seq #339..#341 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #341 -> [RETRANSMIT] Window Seq #341..#342 (cwnd reset to 1 MSS)
+[LOSS] Seq #343 dropped by channel
+[TIMEOUT] Seq #343 -> [RETRANSMIT] Window Seq #343..#344 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #346 -> [RETRANSMIT] Window Seq #346..#347 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #347 -> [RETRANSMIT] Window Seq #347..#348 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #348 -> [RETRANSMIT] Window Seq #348..#349 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #349 -> [RETRANSMIT] Window Seq #349..#350 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #350 -> [RETRANSMIT] Window Seq #350..#351 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #355 -> [RETRANSMIT] Window Seq #355..#357 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #359 -> [RETRANSMIT] Window Seq #359..#360 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #362 -> [RETRANSMIT] Window Seq #362..#363 (cwnd reset to 1 MSS)
+[FAST_RTX] 3 dup ACKs for Seq #372 -> [RETRANSMIT] Seq #372 (ssthresh=cwnd/2, cwnd=ssthresh+3)
+[TIMEOUT] Seq #372 -> [RETRANSMIT] Window Seq #372..#375 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #375 -> [RETRANSMIT] Window Seq #375..#376 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #378 -> [RETRANSMIT] Window Seq #378..#379 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #381 -> [RETRANSMIT] Window Seq #381..#382 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #386 -> [RETRANSMIT] Window Seq #386..#387 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #392 -> [RETRANSMIT] Window Seq #392..#394 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #393 -> [RETRANSMIT] Window Seq #393..#394 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #394 -> [RETRANSMIT] Window Seq #394..#395 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #395 -> [RETRANSMIT] Window Seq #395..#396 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #396 -> [RETRANSMIT] Window Seq #396..#397 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #399 -> [RETRANSMIT] Window Seq #399..#400 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #404 -> [RETRANSMIT] Window Seq #404..#405 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #407 -> [RETRANSMIT] Window Seq #407..#408 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #408 -> [RETRANSMIT] Window Seq #408..#409 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #413 -> [RETRANSMIT] Window Seq #413..#414 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #414 -> [RETRANSMIT] Window Seq #414..#415 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #419 -> [RETRANSMIT] Window Seq #419..#421 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #420 -> [RETRANSMIT] Window Seq #420..#421 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #426 -> [RETRANSMIT] Window Seq #426..#428 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #427 -> [RETRANSMIT] Window Seq #427..#428 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #430 -> [RETRANSMIT] Window Seq #430..#431 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #433 -> [RETRANSMIT] Window Seq #433..#434 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #434 -> [RETRANSMIT] Window Seq #434..#435 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #435 -> [RETRANSMIT] Window Seq #435..#436 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #436 -> [RETRANSMIT] Window Seq #436..#437 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #437 -> [RETRANSMIT] Window Seq #437..#438 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #438 -> [RETRANSMIT] Window Seq #438..#439 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #439 -> [RETRANSMIT] Window Seq #439..#440 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #454 -> [RETRANSMIT] Window Seq #454..#457 (cwnd reset to 1 MSS)
+[LOSS] Seq #456 dropped by channel
+[TIMEOUT] Seq #455 -> [RETRANSMIT] Window Seq #455..#457 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #456 -> [RETRANSMIT] Window Seq #456..#457 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #457 -> [RETRANSMIT] Window Seq #457..#458 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #458 -> [RETRANSMIT] Window Seq #458..#459 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #459 -> [RETRANSMIT] Window Seq #459..#460 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #460 -> [RETRANSMIT] Window Seq #460..#461 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #463 -> [RETRANSMIT] Window Seq #463..#464 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #464 -> [RETRANSMIT] Window Seq #464..#465 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #465 -> [RETRANSMIT] Window Seq #465..#466 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #466 -> [RETRANSMIT] Window Seq #466..#467 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #467 -> [RETRANSMIT] Window Seq #467..#468 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #470 -> [RETRANSMIT] Window Seq #470..#471 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #478 -> [RETRANSMIT] Window Seq #478..#480 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #479 -> [RETRANSMIT] Window Seq #479..#480 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #480 -> [RETRANSMIT] Window Seq #480..#481 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #481 -> [RETRANSMIT] Window Seq #481..#482 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #484 -> [RETRANSMIT] Window Seq #484..#485 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #485 -> [RETRANSMIT] Window Seq #485..#486 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #486 -> [RETRANSMIT] Window Seq #486..#487 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #487 -> [RETRANSMIT] Window Seq #487..#488 (cwnd reset to 1 MSS)
+[LOSS] Seq #488 dropped by channel
+[TIMEOUT] Seq #488 -> [RETRANSMIT] Window Seq #488..#489 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #491 -> [RETRANSMIT] Window Seq #491..#492 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #492 -> [RETRANSMIT] Window Seq #492..#493 (cwnd reset to 1 MSS)
+[LOSS] Seq #492 dropped by channel
+[TIMEOUT] Seq #492 -> [RETRANSMIT] Window Seq #492..#493 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #499 -> [RETRANSMIT] Window Seq #499..#501 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #500 -> [RETRANSMIT] Window Seq #500..#501 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #505 -> [RETRANSMIT] Window Seq #505..#507 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #506 -> [RETRANSMIT] Window Seq #506..#507 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #507 -> [RETRANSMIT] Window Seq #507..#508 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #510 -> [RETRANSMIT] Window Seq #510..#511 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #511 -> [RETRANSMIT] Window Seq #511..#512 (cwnd reset to 1 MSS)
+[TIMEOUT] Seq #512 -> [RETRANSMIT] Window Seq #512..#512 (cwnd reset to 1 MSS)
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Reno  -> Completion Time: 25.05 s | Goodput: 19.96 KiB/s
+Tahoe -> Completion Time: 25.02 s | Goodput: 19.99 KiB/s
+Comparison chart saved to tahoe_vs_reno.png
+
+
+==================== T9: receiver closed ====================
+
+
+Enter command: send sample.bin gbn 0 0 0 0
+[CONN] Sending SYN (attempt 1/5)... TIMEOUT
+[CONN] Sending SYN (attempt 5/5)... TIMEOUT -> Aborted.
+Mode            : gbn
+Status          : CONNECTION_ERROR
+File            : sample.bin (512000 bytes)
+Packets Sent    : 0 (Retransmissions: 0, FastRtx: 0, Timeouts: 5)
+Completion Time : 0.00 s
+Throughput      : - | Goodput: -
+Final EstRTT    : - | Final RTO: -
+Integrity       : -
