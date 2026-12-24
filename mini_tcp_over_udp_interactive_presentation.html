@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-TCP over UDP | ارائه تعاملی پروژه شبکه‌های کامپیوتری</title>
+
+  <!-- Google Fonts: Vazirmatn (Persian UI) & JetBrains Mono (Code/Hex/Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       CSS DESIGN TOKENS & BASE THEME
+       ========================================================= */
+    :root {
+      --bg-base: #060a13;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-strong: rgba(15, 23, 42, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+
+      --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-glass: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-fa);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      position: relative;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Animated subtle cyber grid & glowing orbs background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.09), transparent 42%),
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      pointer-events: none;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* =========================================================
+       TOP PROGRESS BAR & STICKY NAVIGATION
+       ========================================================= */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 3px;
+      z-index: 900;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 10, 19, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.7rem 1.25rem;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .nav-pill.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+    }
+
+    .pres-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #e2e8f0;
+      font-family: var(--font-fa);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pres-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+    }
+
+    .pres-toggle.active {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #060a13;
+      border-color: transparent;
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & PRESENTATION MODE
+       ========================================================= */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+
+    .slide-section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 84px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Presentation Mode hides non-active slides */
+    body.presentation-mode main {
+      padding-top: 1.2rem;
+      padding-bottom: 5.5rem;
+    }
+
+    body.presentation-mode .slide-section {
+      display: none;
+      margin-bottom: 0;
+      animation: slideFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.presentation-mode .slide-section.active-slide {
+      display: block;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Presentation Controls */
+    .pres-controls {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    body.presentation-mode .pres-controls {
+      display: flex;
+    }
+
+    .pres-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-family: var(--font-fa);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pres-btn:hover:not(:disabled) {
+      background: var(--cyan);
+      color: #060a13;
+    }
+
+    .pres-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 0 0.4rem;
+    }
+
+    /* =========================================================
+       GLASS CARDS & SHARED TYPOGRAPHY
+       ========================================================= */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 760px;
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================================
+       SLIDE 1: HERO & KPI CARDS
+       ========================================================= */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2rem, 4vw, 3.2rem);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(6, 10, 19, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: -90px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-cyan { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-violet { background: rgba(139, 92, 246, 0.14); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.35); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.14); color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.14); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: rgba(244, 63, 94, 0.14); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #f8fafc, var(--cyan), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: #cbd5e1;
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       SLIDE 2: 17-BYTE HEADER INSPECTOR & FLAG BUILDER
+       ========================================================= */
+    .header-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      direction: ltr;
+      margin-bottom: 1.25rem;
+    }
+
+    .hdr-block {
+      flex-grow: var(--bytes, 2);
+      min-width: 110px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    .hdr-block:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .hdr-block.selected {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+    }
+
+    .hdr-name {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hdr-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      margin-top: 0.25rem;
+    }
+
+    .hdr-detail-box {
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .hdr-detail-box { grid-template-columns: 1fr; }
+    }
+
+    .flag-builder {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.35rem;
+    }
+
+    .flag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.9rem 0 1.15rem;
+    }
+
+    .flag-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .flag-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .bitmask-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      background: rgba(6, 10, 19, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.2rem;
+    }
+
+    .bitmask-item span.label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: 0.45rem;
+    }
+
+    .bitmask-item span.val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    /* =========================================================
+       SLIDE 3: PROTOCOL & UNRELIABLE CHANNEL VISUALIZER
+       ========================================================= */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .mode-tab {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .channel-stage {
+      position: relative;
+      background: rgba(6, 10, 19, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1rem;
+      margin-bottom: 1rem;
+      min-height: 220px;
+      display: grid;
+      grid-template-columns: 130px 1fr 130px;
+      align-items: center;
+      gap: 0.75rem;
+      direction: ltr;
+      overflow: hidden;
+    }
+
+    @media (max-width: 680px) {
+      .channel-stage {
+        grid-template-columns: 92px 1fr 92px;
+        padding: 1rem 0.5rem;
+      }
+    }
+
+    .node-box {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.6rem;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .node-box.receiver {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .node-title {
+      font-family: var(--font-fa);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .node-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .wire-lane {
+      position: relative;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wire-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.4), rgba(148, 163, 184, 0.25), rgba(16, 185, 129, 0.4));
+    }
+
+    .wire-line.top { top: 34%; }
+    .wire-line.bottom { top: 68%; }
+
+    .channel-cloud {
+      position: relative;
+      z-index: 1;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px dashed rgba(139, 92, 246, 0.55);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.9rem;
+      text-align: center;
+      font-family: var(--font-fa);
+      font-size: 0.78rem;
+      color: #c4b5fd;
+    }
+
+    .packet-pill {
+      position: absolute;
+      z-index: 5;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .pkt-data { background: var(--cyan); color: #060a13; }
+    .pkt-ack { background: var(--emerald); color: #060a13; }
+    .pkt-ctrl { background: var(--violet); color: #f8fafc; }
+    .pkt-corrupt { background: var(--amber); color: #060a13; }
+    .pkt-lost { background: var(--rose); color: #f8fafc; }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      font-family: var(--font-fa);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .btn-cyan { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); color: var(--cyan); }
+    .btn-rose { background: rgba(244, 63, 94, 0.16); border-color: var(--rose); color: var(--rose); }
+    .btn-amber { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: var(--amber); }
+    .btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); color: var(--emerald); }
+    .btn-violet { background: rgba(139, 92, 246, 0.16); border-color: var(--violet); color: #c4b5fd; }
+
+    .btn-active-flag {
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.45);
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-active-corrupt {
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+      background: var(--amber);
+      color: #060a13;
+    }
+
+    .mini-console {
+      background: #030712;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      height: 135px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      color: #cbd5e1;
+    }
+
+    .log-line { margin-bottom: 0.3rem; }
+    .log-ok { color: var(--emerald); }
+    .log-warn { color: var(--amber); }
+    .log-err { color: var(--rose); }
+    .log-info { color: var(--cyan); }
+
+    /* =========================================================
+       SLIDE 4: LIVE CONGESTION CONTROL SIMULATOR (CANVAS)
+       ========================================================= */
+    .cc-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 980px) {
+      .cc-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: #030712;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      height: 360px;
+      width: 100%;
+    }
+
+    #ccCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cc-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .algo-card {
+      background: rgba(6, 10, 19, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .algo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .algo-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      direction: ltr;
+      text-align: center;
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 6px;
+      padding: 0.35rem 0.25rem;
+    }
+
+    .stat-pill small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    .slider-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+
+    .check-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .check-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       SLIDE 5: REAL BENCHMARK RESULTS DASHBOARD
+       ========================================================= */
+    .bench-highlight {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .compare-card {
+      background: rgba(6, 10, 19, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .compare-card.winner {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+    }
+
+    .bar-row {
+      margin-top: 0.75rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: rgba(6, 10, 19, 0.72);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-match { background: rgba(16, 185, 129, 0.18); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .status-mismatch { background: rgba(244, 63, 94, 0.18); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.4); }
+
+    /* =========================================================
+       SLIDE 6: ARCHITECTURE & EXTENSIONS
+       ========================================================= */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+
+    .file-tree {
+      background: rgba(6, 10, 19, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      direction: ltr;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .file-item:hover {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text-primary);
+    }
+
+    .file-item.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+    }
+
+    .file-detail {
+      background: rgba(6, 10, 19, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .spotlight-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(6, 10, 19, 0.92));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+    }
+
+    .spotlight-card.implemented { border-color: rgba(16, 185, 129, 0.4); }
+    .spotlight-card.roadmap { border-color: rgba(139, 92, 246, 0.4); }
+  </style>
+</head>
+<body>
+  <!-- Background Mesh -->
+  <div class="bg-mesh"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#slide-1" class="brand" onclick="goToSlide(0, event)">
+        <span class="brand-dot"></span>
+        <span class="mono">Mini-TCP over UDP</span>
+      </a>
+
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" data-slide="0">۱. معرفی</button>
+        <button class="nav-pill" data-slide="1">۲. هدر ۱۷ بایتی</button>
+        <button class="nav-pill" data-slide="2">۳. کانال ناپایدار</button>
+        <button class="nav-pill" data-slide="3">۴. کنترل ازدحام</button>
+        <button class="nav-pill" data-slide="4">۵. نتایج بنچمارک</button>
+        <button class="nav-pill" data-slide="5">۶. معماری و توسعه</button>
+      </nav>
+
+      <button class="pres-toggle" id="presToggle" title="تغییر به حالت اسلایدی برای ارائه">
+        <span>حالت ارائه (Presentation Mode)</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SLIDE 1: HERO / OVERVIEW
+         ========================================================= -->
+    <section class="slide-section active-slide" id="slide-1" data-index="0">
+      <div class="glass-card hero-card">
+        <div class="hero-badges">
+          <span class="badge badge-cyan">الزامی: <span class="mono">M1 – M7</span></span>
+          <span class="badge badge-violet">امتیازی: <span class="mono">B1 – B4</span></span>
+          <span class="badge badge-emerald">ماژول اضافه: <span class="mono">TCP CUBIC</span></span>
+        </div>
+
+        <h1 class="hero-title mono">Mini-TCP over UDP</h1>
+        <p class="hero-subtitle">
+          پیاده‌سازی کامل پروتکل انتقال قابل‌اعتماد روی <span class="mono">UDP (SOCK_DGRAM)</span> خام در پایتون — شامل مدیریت اتصال، انتقال پایپ‌لاین، کنترل جریان، کنترل ازدحام و شبیه‌ساز کانال ناپایدار.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value" style="color: var(--cyan);">۱۷ بایت</div>
+            <div class="kpi-label">ساختار هدر اختصاصی (<span class="mono">!IIBIHH</span>) با <span class="mono">RFC 1071</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" style="color: var(--violet);">۴ حالت انتقال</div>
+            <div class="kpi-label"><span class="mono">Raw, Stop&amp;Wait, GBN, SR</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" style="color: var(--emerald);">۳ الگوریتم ازدحام</div>
+            <div class="kpi-label"><span class="mono">TCP Tahoe, Reno, CUBIC</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" style="color: var(--amber);">۱۰۰٪ تایید</div>
+            <div class="kpi-label">تضمین یکپارچگی فایل با <span class="mono">SHA-256</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: INTERACTIVE 17-BYTE HEADER INSPECTOR
+         ========================================================= -->
+    <section class="slide-section" id="slide-2" data-index="1">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">بخش ۲ • <span class="mono">packet.py</span></span>
+            <h2 class="section-title">بررسی تعاملی هدر ۱۷ بایتی (<span class="mono">!IIBIHH</span>)</h2>
+            <p class="section-desc">روی هر فیلد کلیک کنید تا جزئیات فنی و فرمت باینری آن در پایتون را ببینید، و با بیت‌مسک پرچم‌ها (<span class="mono">flags</span>) ترکیب‌های مختلف بسازید.</p>
+          </div>
+          <span class="badge badge-cyan mono">Big-Endian • 17 Bytes</span>
+        </div>
+
+        <!-- Byte-by-byte proportional blocks -->
+        <div class="header-diagram" id="headerDiagram">
+          <div class="hdr-block selected" style="--bytes: 4;" data-field="seq_num">
+            <div class="hdr-name">seq_num</div>
+            <div class="hdr-meta">4 Bytes • uint32</div>
+          </div>
+          <div class="hdr-block" style="--bytes: 4;" data-field="ack_num">
+            <div class="hdr-name">ack_num</div>
+            <div class="hdr-meta">4 Bytes • uint32</div>
+          </div>
+          <div class="hdr-block" style="--bytes: 1.6;" data-field="flags">
+            <div class="hdr-name">flags</div>
+            <div class="hdr-meta">1 Byte • uint8</div>
+          </div>
+          <div class="hdr-block" style="--bytes: 4;" data-field="window">
+            <div class="hdr-name">window</div>
+            <div class="hdr-meta">4 Bytes • uint32</div>
+          </div>
+          <div class="hdr-block" style="--bytes: 2.3;" data-field="payload_len">
+            <div class="hdr-name">payload_len</div>
+            <div class="hdr-meta">2 Bytes • uint16</div>
+          </div>
+          <div class="hdr-block" style="--bytes: 2.3;" data-field="checksum">
+            <div class="hdr-name">checksum</div>
+            <div class="hdr-meta">2 Bytes • uint16</div>
+          </div>
+        </div>
+
+        <!-- Selected Field Details -->
+        <div class="hdr-detail-box" id="hdrDetailBox">
+          <div>
+            <h3 id="hdrDetailTitle" class="mono" style="color: var(--cyan); font-size: 1.05rem; margin-bottom: 0.3rem;">seq_num (4 Bytes — uint32)</h3>
+            <p id="hdrDetailDesc" style="color: #cbd5e1; font-size: 0.92rem;">شماره توالی بسته نسبت به <span class="mono">ISN</span> تصادفی. برای مرتب‌سازی بسته‌ها، تشخیص بسته‌های تکراری و ردیابی دقیق در <span class="mono">GBN</span> و <span class="mono">Selective Repeat</span> استفاده می‌شود.</p>
+          </div>
+          <div class="mono" id="hdrDetailStruct" style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); padding: 0.65rem 1rem; border-radius: 10px; font-size: 0.84rem; color: var(--cyan);">
+            struct.pack("!I", seq_num)
+          </div>
+        </div>
+
+        <!-- Interactive Flag Bitmask Builder -->
+        <div class="flag-builder">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem;">سازنده تعاملی بیت‌مسک پرچم‌ها (<span class="mono">Flags Bitmask Builder</span>)</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">پرچم‌های دلخواه را فعال یا غیرفعال کنید تا مقدار هگزادسیمال و باینری بایت <span class="mono">flags</span> به‌صورت زنده محاسبه شود:</p>
+
+          <div class="flag-grid" id="flagGrid">
+            <button class="flag-btn active" data-bit="0x01">SYN (0x01)</button>
+            <button class="flag-btn active" data-bit="0x02">ACK (0x02)</button>
+            <button class="flag-btn" data-bit="0x04">FIN (0x04)</button>
+            <button class="flag-btn" data-bit="0x08">DATA (0x08)</button>
+            <button class="flag-btn" data-bit="0x10">META (0x10)</button>
+            <button class="flag-btn" data-bit="0x20">PROBE (0x20)</button>
+            <button class="flag-btn" data-bit="0x40">SACK (0x40)</button>
+          </div>
+
+          <div class="bitmask-readout">
+            <div class="bitmask-item">
+              <span class="label">مقدار هگز:</span>
+              <span class="val" id="flagHex">0x03</span>
+            </div>
+            <div class="bitmask-item">
+              <span class="label">نمایش باینری (۸ بیت):</span>
+              <span class="val" id="flagBin" style="color: var(--cyan);">00000011</span>
+            </div>
+            <div class="bitmask-item">
+              <span class="label">ترکیب فعال:</span>
+              <span class="val" id="flagNames" style="color: var(--emerald); font-size: 0.9rem;">SYN | ACK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: PROTOCOL & UNRELIABLE CHANNEL VISUALIZER
+         ========================================================= -->
+    <section class="slide-section" id="slide-3" data-index="2">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">بخش ۳ • <span class="mono">channel.py &amp; sender.py</span></span>
+            <h2 class="section-title">شبیه‌ساز بصری پروتکل و کانال ناپایدار</h2>
+            <p class="section-desc">حرکت بسته‌ها، <span class="mono">ACK</span>ها و واکنش پروتکل به <span class="mono">Loss</span> و <span class="mono">Corruption</span> را به‌صورت زنده مشاهده کنید.</p>
+          </div>
+        </div>
+
+        <div class="mode-tabs" id="protoModes">
+          <button class="mode-tab active" data-mode="handshake">3-Way Handshake</button>
+          <button class="mode-tab" data-mode="gbn">Go-Back-N (GBN)</button>
+          <button class="mode-tab" data-mode="sr">Selective Repeat (SR)</button>
+          <button class="mode-tab" data-mode="probe">Zero Window Probe (B1)</button>
+        </div>
+
+        <div class="control-bar">
+          <button class="btn btn-cyan" id="btnSendPkt">ارسال بسته</button>
+          <button class="btn btn-rose" id="btnDropNext">شبیه‌سازی Loss (بسته بعدی)</button>
+          <button class="btn btn-amber" id="btnCorruptNext">شبیه‌سازی Corrupt (بسته بعدی)</button>
+          <button class="btn btn-emerald" id="btnAutoDemo">پخش خودکار</button>
+          <button class="btn" id="btnResetProto">ریست</button>
+        </div>
+
+        <div class="channel-stage" id="channelStage">
+          <div class="node-box">
+            <div class="node-title">فرستنده</div>
+            <div class="node-sub">Sender (CLI)</div>
+            <div class="node-sub" id="senderState" style="color: var(--cyan); margin-top: 0.35rem;">SEQ: 0</div>
+          </div>
+
+          <div class="wire-lane" id="wireLane">
+            <div class="wire-line top"></div>
+            <div class="wire-line bottom"></div>
+            <div class="channel-cloud">
+              کانال ناپایدار (<span class="mono">Unreliable Channel</span>)<br />
+              <span class="mono" style="font-size: 0.7rem; color: var(--text-secondary);">Loss • Corrupt • Delay • Reorder</span>
+            </div>
+          </div>
+
+          <div class="node-box receiver">
+            <div class="node-title">گیرنده</div>
+            <div class="node-sub">Receiver :9000</div>
+            <div class="node-sub" id="receiverState" style="color: var(--emerald); margin-top: 0.35rem;">EXP: 0</div>
+          </div>
+        </div>
+
+        <div class="mini-console" id="protoConsole">
+          <div class="log-line log-info">[READY] Select a protocol mode and click "ارسال بسته" or "پخش خودکار".</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: LIVE CONGESTION CONTROL SIMULATOR
+         ========================================================= -->
+    <section class="slide-section" id="slide-4" data-index="3">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">بخش ۴ • <span class="mono">congestion.py &amp; extensions/cubic.py</span></span>
+            <h2 class="section-title">شبیه‌ساز زنده کنترل ازدحام (<span class="mono">Tahoe vs Reno vs CUBIC</span>)</h2>
+            <p class="section-desc">مقایسه لحظه‌ای رشد پنجره <span class="mono">cwnd</span>، آستانه <span class="mono">ssthresh</span> و واکنش به <span class="mono">3 Dup ACKs</span> و <span class="mono">Timeout</span>.</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <button class="btn btn-emerald" id="ccPlayPause">توقف (Pause)</button>
+          <button class="btn" id="ccReset">ریست نمودار</button>
+          <button class="btn btn-amber" id="ccInjectDup">تزریق 3 Dup ACKs</button>
+          <button class="btn btn-rose" id="ccInjectTimeout">تزریق Timeout</button>
+
+          <div class="slider-group">
+            <span>نرخ خطا (<span class="mono">Loss</span>):</span>
+            <input type="range" id="ccLossSlider" min="0.5" max="5" step="0.5" value="1.5" />
+            <span class="mono" id="ccLossVal" style="color: var(--cyan);">1.5%</span>
+          </div>
+
+          <div class="check-group">
+            <label style="color: var(--rose);"><input type="checkbox" id="chkTahoe" checked /> <span class="mono">Tahoe</span></label>
+            <label style="color: var(--cyan);"><input type="checkbox" id="chkReno" checked /> <span class="mono">Reno</span></label>
+            <label style="color: var(--emerald);"><input type="checkbox" id="chkCubic" checked /> <span class="mono">CUBIC</span></label>
+          </div>
+        </div>
+
+        <div class="cc-layout">
+          <div class="canvas-wrap">
+            <canvas id="ccCanvas"></canvas>
+          </div>
+
+          <div class="cc-metrics">
+            <div class="algo-card" style="border-right: 3px solid var(--emerald);">
+              <div class="algo-head">
+                <span class="mono" style="color: var(--emerald);">TCP CUBIC</span>
+                <span class="mono" id="cubicState" style="font-size: 0.72rem; color: var(--emerald);">SLOW_START</span>
+              </div>
+              <div class="algo-stats">
+                <div class="stat-pill"><small>cwnd</small><span id="cubicCwnd">1.0</span></div>
+                <div class="stat-pill"><small>ssthresh</small><span id="cubicSst">16.0</span></div>
+                <div class="stat-pill"><small>W_max</small><span id="cubicWmax">0.0</span></div>
+              </div>
+            </div>
+
+            <div class="algo-card" style="border-right: 3px solid var(--cyan);">
+              <div class="algo-head">
+                <span class="mono" style="color: var(--cyan);">TCP Reno</span>
+                <span class="mono" id="renoState" style="font-size: 0.72rem; color: var(--cyan);">SLOW_START</span>
+              </div>
+              <div class="algo-stats">
+                <div class="stat-pill"><small>cwnd</small><span id="renoCwnd">1.0</span></div>
+                <div class="stat-pill"><small>ssthresh</small><span id="renoSst">16.0</span></div>
+                <div class="stat-pill"><small>Mode</small><span>AIMD</span></div>
+              </div>
+            </div>
+
+            <div class="algo-card" style="border-right: 3px solid var(--rose);">
+              <div class="algo-head">
+                <span class="mono" style="color: var(--rose);">TCP Tahoe</span>
+                <span class="mono" id="tahoeState" style="font-size: 0.72rem; color: var(--rose);">SLOW_START</span>
+              </div>
+              <div class="algo-stats">
+                <div class="stat-pill"><small>cwnd</small><span id="tahoeCwnd">1.0</span></div>
+                <div class="stat-pill"><small>ssthresh</small><span id="tahoeSst">16.0</span></div>
+                <div class="stat-pill"><small>On Loss</small><span>1 MSS</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <div style="font-weight: 700; color: var(--emerald); margin-bottom: 0.25rem;">فرمول مکعبی <span class="mono">TCP CUBIC</span></div>
+              <div class="mono" style="font-size: 0.85rem; color: #f8fafc; margin-bottom: 0.35rem;">W_cubic(t) = C · (t - K)³ + W_max</div>
+              <p style="color: var(--text-secondary); font-size: 0.78rem; line-height: 1.55;">
+                پس از خطا به‌سرعت به نزدیک <span class="mono">W_max</span> برمی‌گردد، حوالی سقف آرام می‌شود و با کف <span class="mono">TCP-Friendly</span> هرگز از <span class="mono">Reno</span> کندتر رشد نمی‌کند.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: REAL BENCHMARK RESULTS DASHBOARD
+         ========================================================= -->
+    <section class="slide-section" id="slide-5" data-index="4">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">بخش ۵ • <span class="mono">test_results.txt</span></span>
+            <h2 class="section-title">داشبورد نتایج واقعی بنچمارک‌ها (<span class="mono">512 KB sample.bin</span>)</h2>
+            <p class="section-desc">مقایسه عملکرد واقعی پیاده‌سازی در تست‌های پذیرش (<span class="mono">T1–T7, B2, B3</span>) با تمرکز بر برتری چشمگیر <span class="mono">Selective Repeat</span> نسبت به <span class="mono">GBN</span>.</p>
+          </div>
+          <span class="badge badge-emerald">۵.۱۵ برابر Goodput بالاتر در SR</span>
+        </div>
+
+        <!-- Dramatic GBN vs SR Comparison -->
+        <div class="bench-highlight">
+          <div class="compare-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="mono" style="color: var(--amber);">Go-Back-N (T5)</h3>
+              <span class="status-pill status-match">SHA-256 MATCH</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">شرایط یکسان: <span class="mono">5% Loss, 20ms Delay</span></p>
+            <div class="bar-row">
+              <div class="bar-label"><span>Goodput</span><span class="mono">19.54 KiB/s</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 19.4%; background: var(--amber);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>تعداد ارسال مجدد (Retransmissions)</span><span class="mono">541 pkts (از 1,053)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 92%; background: var(--rose);"></div></div>
+            </div>
+          </div>
+
+          <div class="compare-card winner">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="mono" style="color: var(--emerald);">Selective Repeat (B2)</h3>
+              <span class="status-pill status-match">SHA-256 MATCH</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.25rem;">شرایط یکسان: <span class="mono">5% Loss, 20ms Delay</span></p>
+            <div class="bar-row">
+              <div class="bar-label"><span>Goodput</span><span class="mono" style="color:var(--emerald); font-weight:700;">100.74 KiB/s (5.15x)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--emerald);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>تعداد ارسال مجدد (Retransmissions)</span><span class="mono" style="color:var(--emerald);">33 pkts (از 545)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 6.1%; background: var(--emerald);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acceptance Tests Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>شناسه تست</th>
+                <th>حالت و شرایط شبکه</th>
+                <th>کل بسته‌ها</th>
+                <th>ارسال مجدد</th>
+                <th>Goodput</th>
+                <th>یکپارچگی <span class="mono">SHA-256</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono" style="color:var(--rose); font-weight:700;">T1</td>
+                <td><span class="mono">Raw UDP</span> — <span class="mono">10% Loss</span></td>
+                <td class="mono">512</td>
+                <td class="mono">0</td>
+                <td class="mono">19,343.66 KiB/s</td>
+                <td><span class="status-pill status-mismatch">MISMATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--cyan); font-weight:700;">T2</td>
+                <td><span class="mono">GBN</span> — <span class="mono">0% Loss</span> (کانال سالم)</td>
+                <td class="mono">512</td>
+                <td class="mono">0</td>
+                <td class="mono">17,998.50 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--cyan); font-weight:700;">T3</td>
+                <td><span class="mono">Stop &amp; Wait</span> — <span class="mono">10% Loss, 10ms</span></td>
+                <td class="mono">589</td>
+                <td class="mono">77</td>
+                <td class="mono">40.06 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--cyan); font-weight:700;">T4</td>
+                <td><span class="mono">Stop &amp; Wait</span> — <span class="mono">10% Corrupt, 10ms</span></td>
+                <td class="mono">612</td>
+                <td class="mono">100</td>
+                <td class="mono">38.01 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--amber); font-weight:700;">T5</td>
+                <td><span class="mono">GBN</span> — <span class="mono">5% Loss, 20ms</span></td>
+                <td class="mono">1,053</td>
+                <td class="mono">541</td>
+                <td class="mono">19.54 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--cyan); font-weight:700;">T6</td>
+                <td><span class="mono">GBN</span> — <span class="mono">10% Reorder, 10ms</span></td>
+                <td class="mono">1,067</td>
+                <td class="mono">555</td>
+                <td class="mono">22.17 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--cyan); font-weight:700;">T7</td>
+                <td><span class="mono">GBN</span> — <span class="mono">5% Loss, 15ms</span></td>
+                <td class="mono">1,093</td>
+                <td class="mono">581</td>
+                <td class="mono">23.86 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr style="background: rgba(16, 185, 129, 0.08);">
+                <td class="mono" style="color:var(--emerald); font-weight:700;">B2</td>
+                <td><span class="mono">Selective Repeat</span> — <span class="mono">5% Loss, 20ms</span></td>
+                <td class="mono">545</td>
+                <td class="mono" style="color:var(--emerald); font-weight:700;">33</td>
+                <td class="mono" style="color:var(--emerald); font-weight:700;">100.74 KiB/s</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--violet); font-weight:700;">B3</td>
+                <td><span class="mono">Reno vs Tahoe</span> — <span class="mono">3% Loss, 20ms</span></td>
+                <td class="mono" colspan="3">Reno: 25.05s (19.96 KiB/s) &nbsp;|&nbsp; Tahoe: 25.02s (19.99 KiB/s)</td>
+                <td><span class="status-pill status-match">MATCH</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: MODULAR ARCHITECTURE & EXTENSIONS
+         ========================================================= -->
+    <section class="slide-section" id="slide-6" data-index="5">
+      <div class="glass-card">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">بخش ۶ • معماری ماژولار و توسعه</span>
+            <h2 class="section-title">ساختار پروژه و ماژول‌های اضافه (<span class="mono">Extensions</span>)</h2>
+            <p class="section-desc">روی هر فایل کلیک کنید تا مسئولیت و کلاس‌های کلیدی آن را مشاهده کنید.</p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="file-tree" id="fileTree">
+            <button class="file-item active" data-file="packet.py"><span>packet.py</span><span style="color:var(--cyan);">M1</span></button>
+            <button class="file-item" data-file="channel.py"><span>channel.py</span><span style="color:var(--cyan);">M2</span></button>
+            <button class="file-item" data-file="congestion.py"><span>congestion.py</span><span style="color:var(--cyan);">M6</span></button>
+            <button class="file-item" data-file="visualizer.py"><span>visualizer.py</span><span style="color:var(--violet);">B4</span></button>
+            <button class="file-item" data-file="sender.py"><span>sender.py</span><span style="color:var(--cyan);">M3–M7</span></button>
+            <button class="file-item" data-file="receiver.py"><span>receiver.py</span><span style="color:var(--violet);">B1–B2</span></button>
+            <button class="file-item" data-file="utils.py"><span>utils.py</span><span style="color:var(--text-muted);">Core</span></button>
+            <button class="file-item" data-file="extensions/cubic.py"><span>extensions/cubic.py</span><span style="color:var(--emerald);">EXT</span></button>
+            <button class="file-item" data-file="extensions/run_cubic_test.py"><span>extensions/run_cubic_test.py</span><span style="color:var(--emerald);">EXT</span></button>
+          </div>
+
+          <div class="file-detail" id="fileDetail">
+            <h3 id="fileTitle" class="mono" style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.4rem;">packet.py</h3>
+            <p id="fileDesc" style="color: #cbd5e1; font-size: 0.93rem; margin-bottom: 0.9rem;">
+              مسئول سریال‌سازی و دسریال‌سازی هدر اختصاصی ۱۷ بایتی با فرمت <span class="mono">!IIBIHH</span> و محاسبه/بررسی <span class="mono">16-bit RFC 1071 Internet Checksum</span> روی کل هدر و پیلود.
+            </p>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.35rem;">کلاس‌ها و توابع کلیدی:</div>
+            <div id="fileSymbols" class="mono" style="background: rgba(15,23,42,0.85); border: 1px solid var(--border-subtle); padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.82rem; color: var(--emerald);">
+              Packet, compute_checksum(), pack(), unpack(), FLAG_SYN..FLAG_SACK
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-grid">
+          <div class="spotlight-card implemented">
+            <span class="badge badge-emerald" style="margin-bottom: 0.65rem;">پیاده‌سازی‌شده • Implemented</span>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">ماژول <span class="mono" style="color: var(--emerald);">TCP CUBIC</span></h3>
+            <p style="font-size: 0.87rem; color: var(--text-secondary);">
+              پیاده‌سازی‌شده در <span class="mono">extensions/cubic.py</span> با استفاده از ارث‌بری شیءگرا (<span class="mono">CubicCongestionController(CongestionController)</span>) بدون تغییر در هسته اصلی پروژه، همراه با کف <span class="mono">TCP-Friendly</span> و نمودار مقایسه‌ای سه‌تایی.
+            </p>
+          </div>
+
+          <div class="spotlight-card roadmap">
+            <span class="badge badge-violet" style="margin-bottom: 0.65rem;">نقشه راه بعدی • Next Roadmap</span>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">لایه امنیتی <span class="mono" style="color: #c4b5fd;">Mini-TLS (crypto.py)</span></h3>
+            <p style="font-size: 0.87rem; color: var(--text-secondary);">
+              تبادل کلید <span class="mono">Diffie-Hellman</span> در حین <span class="mono">SYN/SYN-ACK</span>، رمزنگاری محتوای <span class="mono">Payload</span> و افزودن امضای <span class="mono">HMAC-SHA256</span> برای مقابله با شنود و دست‌کاری هدفمند بسته‌ها.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Presentation Mode Controls -->
+  <div class="pres-controls" id="presControls">
+    <button class="pres-btn" id="btnPrevSlide">اسلاید قبلی</button>
+    <span class="slide-counter mono" id="slideCounter">1 / 6</span>
+    <button class="pres-btn" id="btnNextSlide">اسلاید بعدی</button>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. NAVIGATION & PRESENTATION MODE CONTROLLER
+       ========================================================= */
+    const slides = Array.from(document.querySelectorAll('.slide-section'));
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const progressFill = document.getElementById('progressFill');
+    const presToggle = document.getElementById('presToggle');
+    const btnPrevSlide = document.getElementById('btnPrevSlide');
+    const btnNextSlide = document.getElementById('btnNextSlide');
+    const slideCounter = document.getElementById('slideCounter');
+
+    let currentSlide = 0;
+    let isPresMode = false;
+
+    function updateSlideUI() {
+      navPills.forEach((pill, i) => pill.classList.toggle('active', i === currentSlide));
+      slides.forEach((s, i) => s.classList.toggle('active-slide', i === currentSlide));
+      const pct = ((currentSlide + 1) / slides.length) * 100;
+      progressFill.style.width = pct + '%';
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      btnPrevSlide.disabled = currentSlide === 0;
+      btnNextSlide.disabled = currentSlide === slides.length - 1;
+
+      if (currentSlide === 3) {
+        resizeCCCanvas();
+      }
+    }
+
+    function goToSlide(index, e) {
+      if (e) e.preventDefault();
+      currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+      updateSlideUI();
+      if (!isPresMode) {
+        slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    navPills.forEach((pill) => {
+      pill.addEventListener('click', () => goToSlide(Number(pill.dataset.slide)));
+    });
+
+    presToggle.addEventListener('click', () => {
+      isPresMode = !isPresMode;
+      document.body.classList.toggle('presentation-mode', isPresMode);
+      presToggle.classList.toggle('active', isPresMode);
+      presToggle.innerHTML = isPresMode
+        ? '<span>خروج از حالت ارائه (Exit)</span>'
+        : '<span>حالت ارائه (Presentation Mode)</span>';
+      updateSlideUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    btnPrevSlide.addEventListener('click', () => goToSlide(currentSlide - 1));
+    btnNextSlide.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!isPresMode) return;
+      if (e.key === 'ArrowLeft' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Escape') {
+        presToggle.click();
+      }
+    });
+
+    // Update active pill on normal scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isPresMode) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            currentSlide = Number(entry.target.dataset.index);
+            updateSlideUI();
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+    slides.forEach((s) => observer.observe(s));
+
+    /* =========================================================
+       2. INTERACTIVE 17-BYTE HEADER INSPECTOR & FLAG BUILDER
+       ========================================================= */
+    const headerFields = {
+      seq_num: {
+        title: 'seq_num (4 Bytes — uint32)',
+        desc: 'شماره توالی بسته نسبت به <span class="mono">ISN</span> تصادفی. برای مرتب‌سازی بسته‌ها، تشخیص بسته‌های تکراری و ردیابی دقیق در <span class="mono">GBN</span> و <span class="mono">Selective Repeat</span> استفاده می‌شود.',
+        struct: 'struct.pack("!I", seq_num)'
+      },
+      ack_num: {
+        title: 'ack_num (4 Bytes — uint32)',
+        desc: 'شماره تصدیق دریافت: در <span class="mono">GBN</span> و <span class="mono">Stop&amp;Wait</span> به‌صورت تجمعی (<span class="mono">Cumulative ACK</span>) و در <span class="mono">Selective Repeat</span> به‌صورت فردی (<span class="mono">SACK</span>) عمل می‌کند.',
+        struct: 'struct.pack("!I", ack_num)'
+      },
+      flags: {
+        title: 'flags (1 Byte — uint8 Bitmask)',
+        desc: 'بایت پرچم‌های کنترلی برای مدیریت اتصال (<span class="mono">SYN, ACK, FIN</span>)، ارسال داده (<span class="mono">DATA, META</span>)، کنترل جریان (<span class="mono">PROBE</span>) و تایید انتخابی (<span class="mono">SACK</span>).',
+        struct: 'struct.pack("!B", flags)'
+      },
+      window: {
+        title: 'window (4 Bytes — uint32)',
+        desc: 'پنجره دریافت تبلیغ‌شده توسط گیرنده (<span class="mono">rwnd</span>) بر حسب بایت. فرستنده با محاسبه <span class="mono">min(cwnd, rwnd)</span> از سرریز بافر گیرنده جلوگیری می‌کند.',
+        struct: 'struct.pack("!I", window)'
+      },
+      payload_len: {
+        title: 'payload_len (2 Bytes — uint16)',
+        desc: 'طول بخش داده بر حسب بایت. برای بسته‌های کنترلی برابر <span class="mono">0</span> و برای بسته‌های داده حداکثر برابر <span class="mono">MSS = 1000</span> بایت است.',
+        struct: 'struct.pack("!H", len(payload))'
+      },
+      checksum: {
+        title: 'checksum (2 Bytes — uint16, RFC 1071)',
+        desc: 'چک‌سام ۱۶ بیتی اینترنتی محاسبه‌شده روی کل هدر و پیلود. هرگونه تغییر بیتی در کانال ناپایدار (<span class="mono">Corrupt</span>) باعث رد شدن فوری بسته در گیرنده می‌شود.',
+        struct: 'struct.pack("!H", compute_checksum(...))'
+      }
+    };
+
+    const hdrBlocks = document.querySelectorAll('.hdr-block');
+    const hdrDetailTitle = document.getElementById('hdrDetailTitle');
+    const hdrDetailDesc = document.getElementById('hdrDetailDesc');
+    const hdrDetailStruct = document.getElementById('hdrDetailStruct');
+
+    hdrBlocks.forEach((blk) => {
+      blk.addEventListener('click', () => {
+        hdrBlocks.forEach((b) => b.classList.remove('selected'));
+        blk.classList.add('selected');
+        const info = headerFields[blk.dataset.field];
+        hdrDetailTitle.textContent = info.title;
+        hdrDetailDesc.innerHTML = info.desc;
+        hdrDetailStruct.textContent = info.struct;
+      });
+    });
+
+    const flagBtns = document.querySelectorAll('.flag-btn');
+    const flagHex = document.getElementById('flagHex');
+    const flagBin = document.getElementById('flagBin');
+    const flagNames = document.getElementById('flagNames');
+
+    function updateFlagBitmask() {
+      let mask = 0;
+      const names = [];
+      flagBtns.forEach((btn) => {
+        if (btn.classList.contains('active')) {
+          mask |= parseInt(btn.dataset.bit, 16);
+          names.push(btn.textContent.split(' ')[0]);
+        }
+      });
+      flagHex.textContent = '0x' + mask.toString(16).toUpperCase().padStart(2, '0');
+      flagBin.textContent = mask.toString(2).padStart(8, '0');
+      flagNames.textContent = names.length ? names.join(' | ') : 'NONE (0)';
+    }
+
+    flagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        updateFlagBitmask();
+      });
+    });
+
+    /* =========================================================
+       3. PROTOCOL & UNRELIABLE CHANNEL VISUALIZER
+       ========================================================= */
+    const wireLane = document.getElementById('wireLane');
+    const protoConsole = document.getElementById('protoConsole');
+    const senderStateEl = document.getElementById('senderState');
+    const receiverStateEl = document.getElementById('receiverState');
+    const btnSendPkt = document.getElementById('btnSendPkt');
+    const btnDropNext = document.getElementById('btnDropNext');
+    const btnCorruptNext = document.getElementById('btnCorruptNext');
+    const btnAutoDemo = document.getElementById('btnAutoDemo');
+    const btnResetProto = document.getElementById('btnResetProto');
+
+    let protoMode = 'handshake';
+    let dropNext = false;
+    let corruptNext = false;
+    let seqNum = 1;
+    let expectedSeq = 1;
+    let hsStep = 0;
+    let probeStep = 0;
+    let autoTimer = null;
+
+    function addLog(msg, cls = 'log-info') {
+      const div = document.createElement('div');
+      div.className = `log-line ${cls}`;
+      div.textContent = msg;
+      protoConsole.appendChild(div);
+      protoConsole.scrollTop = protoConsole.scrollHeight;
+    }
+
+    function updateNodeLabels() {
+      if (protoMode === 'handshake') {
+        senderStateEl.textContent = hsStep >= 3 ? 'ESTABLISHED' : `HS STEP: ${hsStep}/3`;
+        receiverStateEl.textContent = hsStep >= 3 ? 'ESTABLISHED' : 'LISTEN';
+      } else if (protoMode === 'probe') {
+        senderStateEl.textContent = probeStep === 1 ? 'PERSIST (rwnd=0)' : 'ACTIVE';
+        receiverStateEl.textContent = probeStep === 1 ? 'rwnd = 0 B' : 'rwnd = 4096 B';
+      } else {
+        senderStateEl.textContent = `NEXT SEQ: ${seqNum}`;
+        receiverStateEl.textContent = `EXP SEQ: ${expectedSeq}`;
+      }
+    }
+
+    function animatePacket({ label, cls, dir, drop = false, onArrive }) {
+      const el = document.createElement('div');
+      el.className = `packet-pill ${cls}`;
+      el.textContent = label;
+      el.style.top = dir === 'right' ? '34%' : '68%';
+      const startX = dir === 'right' ? 6 : 94;
+      const endX = drop ? 50 : (dir === 'right' ? 94 : 6);
+      el.style.left = startX + '%';
+      wireLane.appendChild(el);
+
+      const duration = drop ? 580 : 920;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        const curX = startX + (endX - startX) * p;
+        el.style.left = curX + '%';
+        if (drop && p > 0.72) {
+          el.style.opacity = String(1 - (p - 0.72) / 0.28);
+          el.style.transform = `translate(-50%, -50%) scale(${1 + (p - 0.72)})`;
+        }
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.remove();
+          if (onArrive) onArrive();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function triggerSend() {
+      const isDrop = dropNext;
+      const isCorrupt = corruptNext;
+      dropNext = false;
+      corruptNext = false;
+      btnDropNext.classList.remove('btn-active-flag');
+      btnCorruptNext.classList.remove('btn-active-corrupt');
+
+      if (protoMode === 'handshake') {
+        if (hsStep === 0) {
+          addLog('[SENDER] Sending SYN (ISN=1000)...', 'log-info');
+          animatePacket({
+            label: isDrop ? 'SYN (LOST)' : 'SYN',
+            cls: isDrop ? 'pkt-lost' : 'pkt-ctrl',
+            dir: 'right',
+            drop: isDrop,
+            onArrive: () => {
+              if (isDrop) {
+                addLog('[CHANNEL] SYN dropped! Sender will retry on RTO.', 'log-err');
+              } else {
+                hsStep = 1;
+                updateNodeLabels();
+                addLog('[RECEIVER] SYN received -> Sending SYN-ACK.', 'log-ok');
+                animatePacket({
+                  label: 'SYN-ACK',
+                  cls: 'pkt-ack',
+                  dir: 'left',
+                  onArrive: () => {
+                    hsStep = 2;
+                    updateNodeLabels();
+                    addLog('[SENDER] SYN-ACK received -> Ready to send final ACK.', 'log-ok');
+                  }
+                });
+              }
+            }
+          });
+        } else if (hsStep === 2) {
+          addLog('[SENDER] Sending final ACK -> Connection ESTABLISHED!', 'log-ok');
+          animatePacket({
+            label: 'ACK',
+            cls: 'pkt-ctrl',
+            dir: 'right',
+            onArrive: () => {
+              hsStep = 3;
+              updateNodeLabels();
+            }
+          });
+        } else {
+          hsStep = 0;
+          updateNodeLabels();
+          triggerSend();
+        }
+        return;
+      }
+
+      if (protoMode === 'probe') {
+        if (probeStep === 0) {
+          probeStep = 1;
+          updateNodeLabels();
+          addLog('[RECEIVER] Buffer full! Advertising rwnd = 0 bytes.', 'log-warn');
+          animatePacket({ label: 'ACK (rwnd=0)', cls: 'pkt-corrupt', dir: 'left' });
+        } else if (probeStep === 1) {
+          addLog('[SENDER] Sending Zero Window Probe (FLAG_PROBE) to prevent deadlock...', 'log-info');
+          animatePacket({
+            label: 'PROBE',
+            cls: 'pkt-ctrl',
+            dir: 'right',
+            onArrive: () => {
+              probeStep = 2;
+              updateNodeLabels();
+              addLog('[RECEIVER] Buffer drained -> Advertising rwnd = 4096 B!', 'log-ok');
+              animatePacket({ label: 'ACK (rwnd=4096)', cls: 'pkt-ack', dir: 'left' });
+            }
+          });
+        } else {
+          probeStep = 0;
+          updateNodeLabels();
+          addLog('[SENDER] Window reopened. Resuming normal DATA flow.', 'log-ok');
+          animatePacket({ label: 'DATA #1', cls: 'pkt-data', dir: 'right' });
+        }
+        return;
+      }
+
+      // GBN or SR
+      const currentSeq = seqNum++;
+      updateNodeLabels();
+      const label = isDrop
+        ? `DATA #${currentSeq} (LOST)`
+        : isCorrupt
+        ? `DATA #${currentSeq} (BAD CRC)`
+        : `DATA #${currentSeq}`;
+      const cls = isDrop ? 'pkt-lost' : isCorrupt ? 'pkt-corrupt' : 'pkt-data';
+      addLog(`[SENDER] Sent ${label} (${protoMode.toUpperCase()})`, isDrop ? 'log-err' : isCorrupt ? 'log-warn' : 'log-info');
+
+      animatePacket({
+        label,
+        cls,
+        dir: 'right',
+        drop: isDrop,
+        onArrive: () => {
+          if (isDrop) {
+            addLog(`[CHANNEL] Packet #${currentSeq} lost! Expecting Dup ACKs / Timeout.`, 'log-err');
+            return;
+          }
+          if (isCorrupt) {
+            addLog(`[RECEIVER] Checksum mismatch on #${currentSeq}! Packet discarded.`, 'log-warn');
+            return;
+          }
+
+          if (protoMode === 'gbn') {
+            if (currentSeq === expectedSeq) {
+              expectedSeq++;
+              updateNodeLabels();
+              addLog(`[RECEIVER] In-order #${currentSeq} accepted -> Cumulative ACK #${currentSeq}`, 'log-ok');
+              animatePacket({ label: `ACK #${currentSeq}`, cls: 'pkt-ack', dir: 'left' });
+            } else {
+              const dupAck = expectedSeq - 1;
+              addLog(`[RECEIVER] Out-of-order #${currentSeq} discarded (GBN) -> Dup ACK #${dupAck}`, 'log-warn');
+              animatePacket({ label: `DUP ACK #${dupAck}`, cls: 'pkt-corrupt', dir: 'left' });
+            }
+          } else {
+            // Selective Repeat
+            if (currentSeq === expectedSeq) {
+              expectedSeq++;
+              updateNodeLabels();
+              addLog(`[RECEIVER] In-order #${currentSeq} delivered -> SACK #${currentSeq}`, 'log-ok');
+            } else {
+              addLog(`[RECEIVER] Out-of-order #${currentSeq} BUFFERED (SR) -> SACK #${currentSeq}`, 'log-ok');
+            }
+            animatePacket({ label: `SACK #${currentSeq}`, cls: 'pkt-ack', dir: 'left' });
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll('#protoModes .mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#protoModes .mode-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        protoMode = tab.dataset.mode;
+        resetProto();
+      });
+    });
+
+    function resetProto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        btnAutoDemo.textContent = 'پخش خودکار';
+      }
+      seqNum = 1;
+      expectedSeq = 1;
+      hsStep = 0;
+      probeStep = 0;
+      dropNext = false;
+      corruptNext = false;
+      btnDropNext.classList.remove('btn-active-flag');
+      btnCorruptNext.classList.remove('btn-active-corrupt');
+      protoConsole.innerHTML = '';
+      addLog(`[MODE] Switched to ${protoMode.toUpperCase()}.`, 'log-info');
+      updateNodeLabels();
+    }
+
+    btnSendPkt.addEventListener('click', triggerSend);
+    btnResetProto.addEventListener('click', resetProto);
+
+    btnDropNext.addEventListener('click', () => {
+      dropNext = !dropNext;
+      corruptNext = false;
+      btnDropNext.classList.toggle('btn-active-flag', dropNext);
+      btnCorruptNext.classList.remove('btn-active-corrupt');
+    });
+
+    btnCorruptNext.addEventListener('click', () => {
+      corruptNext = !corruptNext;
+      dropNext = false;
+      btnCorruptNext.classList.toggle('btn-active-corrupt', corruptNext);
+      btnDropNext.classList.remove('btn-active-flag');
+    });
+
+    btnAutoDemo.addEventListener('click', () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        btnAutoDemo.textContent = 'پخش خودکار';
+      } else {
+        btnAutoDemo.textContent = 'توقف پخش خودکار';
+        triggerSend();
+        autoTimer = setInterval(triggerSend, 1350);
+      }
+    });
+
+    /* =========================================================
+       4. LIVE CONGESTION CONTROL SIMULATOR (HTML5 CANVAS)
+       ========================================================= */
+    const ccCanvas = document.getElementById('ccCanvas');
+    const ctx = ccCanvas.getContext('2d');
+
+    let ccRunning = true;
+    let ccTime = 0;
+    const maxPoints = 220;
+
+    function createCCState(name) {
+      return {
+        name,
+        cwnd: 1.0,
+        ssthresh: 16.0,
+        state: 'SLOW_START',
+        wMax: 0.0,
+        k: 0.0,
+        epochStart: 0.0,
+        history: [1.0]
+      };
+    }
+
+    let tahoe = createCCState('tahoe');
+    let reno = createCCState('reno');
+    let cubic = createCCState('cubic');
+
+    function resetCC() {
+      ccTime = 0;
+      tahoe = createCCState('tahoe');
+      reno = createCCState('reno');
+      cubic = createCCState('cubic');
+      updateCCReadouts();
+      drawCCChart();
+    }
+
+    function applyDupAck(cc) {
+      if (cc.name === 'tahoe') {
+        cc.ssthresh = Math.max(2.0, cc.cwnd / 2.0);
+        cc.cwnd = 1.0;
+        cc.state = 'SLOW_START';
+      } else if (cc.name === 'reno') {
+        cc.ssthresh = Math.max(2.0, cc.cwnd / 2.0);
+        cc.cwnd = cc.ssthresh;
+        cc.state = 'FAST_RECOVERY';
+      } else {
+        // CUBIC
+        const beta = 0.7;
+        const C = 0.85;
+        cc.wMax = cc.cwnd < cc.wMax ? cc.cwnd * (1 + beta) / 2 : cc.cwnd;
+        cc.ssthresh = Math.max(2.0, cc.cwnd * beta);
+        cc.cwnd = cc.ssthresh;
+        cc.k = Math.cbrt((cc.wMax * (1 - beta)) / C);
+        cc.epochStart = ccTime;
+        cc.state = 'FAST_RECOVERY';
+      }
+    }
+
+    function applyTimeout(cc) {
+      if (cc.name === 'cubic') {
+        const beta = 0.7;
+        const C = 0.85;
+        cc.wMax = cc.cwnd;
+        cc.ssthresh = Math.max(2.0, cc.cwnd * beta);
+        cc.k = Math.cbrt((cc.wMax * (1 - beta)) / C);
+        cc.epochStart = ccTime;
+      } else {
+        cc.ssthresh = Math.max(2.0, cc.cwnd / 2.0);
+      }
+      cc.cwnd = 1.0;
+      cc.state = 'SLOW_START';
+    }
+
+    function stepCC(cc) {
+      if (cc.state === 'FAST_RECOVERY') {
+        cc.state = 'CONGESTION_AVOIDANCE';
+      }
+      if (cc.state === 'SLOW_START') {
+        cc.cwnd += 1.0;
+        if (cc.cwnd >= cc.ssthresh) {
+          cc.state = 'CONGESTION_AVOIDANCE';
+          if (cc.name === 'cubic' && cc.epochStart === 0) cc.epochStart = ccTime;
+        }
+      } else {
+        if (cc.name === 'cubic') {
+          const t = Math.max(0, ccTime - cc.epochStart);
+          const C = 0.85;
+          const target = C * Math.pow(t - cc.k, 3) + (cc.wMax || cc.cwnd);
+          const renoInc = 0.38;
+          const cubicInc = target > cc.cwnd ? Math.min(2.2, (target - cc.cwnd) * 0.32) : 0;
+          cc.cwnd += Math.max(cubicInc, renoInc);
+        } else {
+          cc.cwnd += 0.38;
+        }
+      }
+      cc.cwnd = Math.min(34, cc.cwnd);
+      cc.history.push(cc.cwnd);
+      if (cc.history.length > maxPoints) cc.history.shift();
+    }
+
+    function updateCCReadouts() {
+      document.getElementById('cubicCwnd').textContent = cubic.cwnd.toFixed(1);
+      document.getElementById('cubicSst').textContent = cubic.ssthresh.toFixed(1);
+      document.getElementById('cubicWmax').textContent = cubic.wMax.toFixed(1);
+      document.getElementById('cubicState').textContent = cubic.state;
+
+      document.getElementById('renoCwnd').textContent = reno.cwnd.toFixed(1);
+      document.getElementById('renoSst').textContent = reno.ssthresh.toFixed(1);
+      document.getElementById('renoState').textContent = reno.state;
+
+      document.getElementById('tahoeCwnd').textContent = tahoe.cwnd.toFixed(1);
+      document.getElementById('tahoeSst').textContent = tahoe.ssthresh.toFixed(1);
+      document.getElementById('tahoeState').textContent = tahoe.state;
+    }
+
+    function resizeCCCanvas() {
+      const rect = ccCanvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      ccCanvas.width = rect.width * dpr;
+      ccCanvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCCChart();
+    }
+
+    function drawCCChart() {
+      const w = ccCanvas.clientWidth;
+      const h = ccCanvas.clientHeight;
+      if (!w || !h) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const padL = 38, padR = 14, padT = 18, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxY = 36;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillStyle = '#64748b';
+      for (let yVal = 0; yVal <= maxY; yVal += 6) {
+        const y = padT + plotH - (yVal / maxY) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillText(String(yVal), 8, y + 4);
+      }
+
+      const drawSeries = (hist, color, dashed = false) => {
+        if (hist.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = dashed ? 1.8 : 2.3;
+        if (dashed) ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        hist.forEach((val, idx) => {
+          const x = padL + (idx / (maxPoints - 1)) * plotW;
+          const y = padT + plotH - (val / maxY) * plotH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (document.getElementById('chkTahoe').checked) drawSeries(tahoe.history, '#f43f5e', true);
+      if (document.getElementById('chkReno').checked) drawSeries(reno.history, '#38bdf8', false);
+      if (document.getElementById('chkCubic').checked) drawSeries(cubic.history, '#10b981', false);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Window Size (MSS)', padL + 6, 13);
+    }
+
+    const lossSlider = document.getElementById('ccLossSlider');
+    const lossValEl = document.getElementById('ccLossVal');
+    lossSlider.addEventListener('input', () => {
+      lossValEl.textContent = lossSlider.value + '%';
+    });
+
+    document.getElementById('ccPlayPause').addEventListener('click', (e) => {
+      ccRunning = !ccRunning;
+      e.target.textContent = ccRunning ? 'توقف (Pause)' : 'ادامه (Play)';
+    });
+
+    document.getElementById('ccReset').addEventListener('click', resetCC);
+
+    document.getElementById('ccInjectDup').addEventListener('click', () => {
+      applyDupAck(tahoe);
+      applyDupAck(reno);
+      applyDupAck(cubic);
+      updateCCReadouts();
+      drawCCChart();
+    });
+
+    document.getElementById('ccInjectTimeout').addEventListener('click', () => {
+      applyTimeout(tahoe);
+      applyTimeout(reno);
+      applyTimeout(cubic);
+      updateCCReadouts();
+      drawCCChart();
+    });
+
+    ['chkTahoe', 'chkReno', 'chkCubic'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', drawCCChart);
+    });
+
+    setInterval(() => {
+      if (!ccRunning) return;
+      ccTime += 0.16;
+      const lossProb = parseFloat(lossSlider.value) / 100;
+      if (Math.random() < lossProb) {
+        if (Math.random() < 0.75) {
+          applyDupAck(tahoe);
+          applyDupAck(reno);
+          applyDupAck(cubic);
+        } else {
+          applyTimeout(tahoe);
+          applyTimeout(reno);
+          applyTimeout(cubic);
+        }
+      }
+      stepCC(tahoe);
+      stepCC(reno);
+      stepCC(cubic);
+      updateCCReadouts();
+      drawCCChart();
+    }, 110);
+
+    window.addEventListener('resize', resizeCCCanvas);
+
+    /* =========================================================
+       5. MODULAR ARCHITECTURE FILE EXPLORER
+       ========================================================= */
+    const fileInfos = {
+      'packet.py': {
+        desc: 'مسئول سریال‌سازی و دسریال‌سازی هدر اختصاصی ۱۷ بایتی با فرمت <span class="mono">!IIBIHH</span> و محاسبه/بررسی <span class="mono">16-bit RFC 1071 Internet Checksum</span> روی کل هدر و پیلود.',
+        symbols: 'Packet, compute_checksum(), pack(), unpack(), FLAG_SYN..FLAG_SACK'
+      },
+      'channel.py': {
+        desc: 'شبیه‌ساز غیرمسدودکننده (<span class="mono">Non-blocking</span>) کانال ناپایدار روی <span class="mono">UDP</span> برای تزریق <span class="mono">Loss</span>، <span class="mono">Corruption</span> (پس از چک‌سام)، <span class="mono">Delay</span> و <span class="mono">Reorder</span>.',
+        symbols: 'UnreliableChannel, send(), flush_delayed(), inject_corruption()'
+      },
+      'congestion.py': {
+        desc: 'ماشین حالت کامل کنترل ازدحام <span class="mono">TCP Reno</span> و <span class="mono">TCP Tahoe</span> شامل <span class="mono">Slow Start</span>، <span class="mono">Congestion Avoidance</span>، <span class="mono">Fast Recovery</span> و ثبت تاریخچه <span class="mono">CwndRecord</span>.',
+        symbols: 'CongestionController, CwndRecord, on_new_ack(), on_dup_ack(), on_timeout()'
+      },
+      'visualizer.py': {
+        desc: 'تولید نمودارهای باکیفیت و عریض (<span class="mono">cwnd_plot.png</span> و <span class="mono">tahoe_vs_reno.png</span>) و داشبورد زنده با <span class="mono">matplotlib</span>.',
+        symbols: 'plot_cwnd(), plot_tahoe_vs_reno(), LiveDashboard'
+      },
+      'sender.py': {
+        desc: 'رابط کاربری تعاملی (<span class="mono">CLI</span>)، موتورهای انتقال (<span class="mono">Raw, Stop&amp;Wait, GBN, SR</span>)، تخمینگر پویا <span class="mono">Jacobson/Karels RTO</span> (با الگوریتم کارن) و محاسبه <span class="mono">Goodput</span>.',
+        symbols: 'MiniTCPSender, handshake(), teardown(), send_gbn(), send_sr(), compare_cc()'
+      },
+      'receiver.py': {
+        desc: 'گیرنده <span class="mono">UDP</span> روی پورت <span class="mono">9000</span> با پشتیبانی از بافر محدود برای کنترل جریان (<span class="mono">rwnd</span> و <span class="mono">Zero Window Probe</span>) و بافر مرتب‌سازی <span class="mono">Selective Repeat</span>.',
+        symbols: 'MiniTCPReceiver, handle_packet(), advertise_rwnd(), verify_sha256()'
+      },
+      'utils.py': {
+        desc: 'ابزارهای کمکی برای ساخت فایل تست ۵۱۲ کیلوبایتی (<span class="mono">sample.bin</span>) و محاسبه هش <span class="mono">SHA-256</span> جهت تایید ۱۰۰٪ صحت انتقال.',
+        symbols: 'generate_sample_file(), sha256_file()'
+      },
+      'extensions/cubic.py': {
+        desc: 'ماژول توسعه‌یافته <span class="mono">TCP CUBIC</span> با ارث‌بری از <span class="mono">CongestionController</span> بدون تغییر در هسته پروژه؛ شامل تابع مکعبی <span class="mono">W_cubic(t)</span> و کف <span class="mono">TCP-Friendly</span>.',
+        symbols: 'CubicCongestionController, _cubic_reset(), on_new_ack()'
+      },
+      'extensions/run_cubic_test.py': {
+        desc: 'اسکریپت شبیه‌سازی هم‌زمان و قطعی برای مقایسه سه‌تایی <span class="mono">Tahoe vs Reno vs CUBIC</span> و خروجی نمودار <span class="mono">cc_comparison.png</span>.',
+        symbols: 'simulate_cc(), main()'
+      }
+    };
+
+    const fileItems = document.querySelectorAll('.file-item');
+    const fileTitle = document.getElementById('fileTitle');
+    const fileDesc = document.getElementById('fileDesc');
+    const fileSymbols = document.getElementById('fileSymbols');
+
+    fileItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        fileItems.forEach((f) => f.classList.remove('active'));
+        item.classList.add('active');
+        const key = item.dataset.file;
+        fileTitle.textContent = key;
+        fileDesc.innerHTML = fileInfos[key].desc;
+        fileSymbols.textContent = fileInfos[key].symbols;
+      });
+    });
+
+    // Initial boot
+    window.addEventListener('load', () => {
+      updateSlideUI();
+      updateFlagBitmask();
+      resizeCCCanvas();
+    });
+  </script>
+</body>
+</html>
