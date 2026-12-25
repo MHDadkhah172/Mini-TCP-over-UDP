@@ -21,6 +21,9 @@ A custom implementation of a **Mini-TCP** transport protocol built entirely over
 - **TCP Tahoe vs. TCP Reno Comparison (`B3`):** Deterministic side-by-side comparison under identical fault seeds via `compare_cc`, generating `tahoe_vs_reno.png`.
 - **Real-Time Dashboard (`B4`):** Live `matplotlib` dashboard displaying `cwnd`, `ssthresh`, and `Throughput` during active transfers (`dashboard on`).
 
+### Extensions
+- **TCP CUBIC Congestion Control:** Implemented as a modular extension inside `extensions/`, comparing **TCP CUBIC** (cubic window growth function with $\beta = 0.7$) against **TCP Reno** and **TCP Tahoe**.
+
 ---
 
 ## Project Architecture
@@ -38,7 +41,9 @@ Mini-TCP-over-UDP/
 ├── cwnd_plot.png        # TCP Reno congestion window plot (Run 1)
 ├── cwnd_plot_2.png      # TCP Reno congestion window plot (Run 2 - wide layout)
 ├── tahoe_vs_reno.jpg    # TCP Reno vs. TCP Tahoe comparison chart (Run 1)
-└── tahoe_vs_reno_2.jpg  # TCP Reno vs. TCP Tahoe comparison chart (Run 2 - wide layout)
+├── tahoe_vs_reno_2.jpg  # TCP Reno vs. TCP Tahoe comparison chart (Run 2 - wide layout)
+└── extensions/
+    └── cc_comparison.png # TCP Reno vs. TCP Tahoe vs. TCP CUBIC comparison chart
 ```
 
 ---
@@ -114,18 +119,18 @@ exit
 
 ## Congestion Control Results & Visual Comparison
 
-The following plots illustrate the congestion control behavior (`cwnd` and `ssthresh` over time) across different test runs of the Mini-TCP simulator, highlighting how packet loss rate and randomness affect **TCP Reno** and **TCP Tahoe**.
+The following plots illustrate the congestion control behavior (`cwnd` and `ssthresh` over time) across different test runs of the Mini-TCP simulator, highlighting how packet loss rate and randomness affect **TCP Reno**, **TCP Tahoe**, and **TCP CUBIC**.
 
 ### 1. TCP Reno Behavior (`cwnd_plot`)
 
-**Run 1 (`cwnd_plot.png`)**
+**Run 1**
 <p align="center">
   <img src="./cwnd_plot.png" alt="Mini-TCP Reno Run 1" width="100%">
 </p>
 
 - Under a high loss rate (`5%`, `15 ms` delay), `ssthresh` drops sharply from its initial `16 MSS` down to `1–2.5 MSS`. Most packet losses are detected via **Timeout** (purple `x` markers), resetting `cwnd` to `1 MSS`. Whenever `cwnd` reaches `4–5 MSS`, **3 Duplicate ACKs** (orange dots) trigger Fast Retransmit and Fast Recovery.
 
-**Run 2 (`cwnd_plot_2.png`)**
+**Run 2**
 <p align="center">
   <img src="./cwnd_plot_2.png" alt="Mini-TCP Reno Run 2" width="100%">
 </p>
@@ -136,19 +141,32 @@ The following plots illustrate the congestion control behavior (`cwnd` and `ssth
 
 ### 2. TCP Reno vs. TCP Tahoe Comparison (`tahoe_vs_reno`)
 
-**Run 1 (`tahoe_vs_reno.jpg`)**
+**Run 1**
 <p align="center">
   <img src="./tahoe_vs_reno.png" alt="Reno vs Tahoe Run 1" width="100%">
 </p>
 
 - Both algorithms finished at nearly the same time (~`25 s`) under `3%` loss and `20 ms` delay, showing frequent drops back to `1 MSS`.
 
-**Run 2 (`tahoe_vs_reno_2.jpg`)**
+**Run 2**
 <p align="center">
   <img src="./tahoe_vs_reno_2.png" alt="Reno vs Tahoe Run 2" width="100%">
 </p>
 
 - Plotted with the extended horizontal timeline. In this run, **TCP Tahoe** finished earlier (~`19 s`) than **TCP Reno** (~`22 s`).
+
+---
+
+### 3. TCP Reno vs. TCP Tahoe vs. TCP CUBIC (`extensions/cc_comparison.png`)
+
+<p align="center">
+  <img src="./extensions/cc_comparison.png" alt="Reno vs Tahoe vs CUBIC Comparison" width="100%">
+</p>
+
+- Comparing all three algorithms under simulated time (`0` to `2.5 s`) clearly highlights their behavioral differences:
+  - **TCP Tahoe** drops straight to `1 MSS` on every loss event.
+  - **TCP Reno** halves `cwnd` ($\beta = 0.5$) on 3 Duplicate ACKs and grows linearly.
+  - **TCP CUBIC** reduces `cwnd` less aggressively ($\beta = 0.7$) and recovers faster using a cubic growth function independent of RTT, reaching up to `25 MSS` and finishing earlier than both Reno and Tahoe.
 
 ---
 
