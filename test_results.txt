@@ -1572,6 +1572,22 @@ Integrity       : MATCH
 ==================== T8: plot ====================
 Congestion control chart saved to cwnd_plot.png
 
+
+==================== T9: receiver closed ====================
+
+
+Enter command: send sample.bin gbn 0 0 0 0
+[CONN] Sending SYN (attempt 1/5)... TIMEOUT
+[CONN] Sending SYN (attempt 5/5)... TIMEOUT -> Aborted.
+Mode            : gbn
+Status          : CONNECTION_ERROR
+File            : sample.bin (512000 bytes)
+Packets Sent    : 0 (Retransmissions: 0, FastRtx: 0, Timeouts: 5)
+Completion Time : 0.00 s
+Throughput      : - | Goodput: -
+Final EstRTT    : - | Final RTO: -
+Integrity       : -
+
 ==================== T10: send missing.bin gbn 0 0 0 0 ====================
 Mode            : gbn
 Status          : INVALID_INPUT
@@ -1581,6 +1597,421 @@ Completion Time : -
 Throughput      : - | Goodput: -
 Final EstRTT    : - | Final RTO: -
 Integrity       : -
+
+==================== B1: Flow Control & Zero Window Probe ====================
+Receiver command: python receiver.py --buffer-size 4096 --slow-reader 150
+Sender command  : send sample.bin gbn 0 0 0 0
+
+Mini-TCP Sender ready.
+Enter command: send sample.bin gbn 0 0 0 0
+[CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4096 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[FLOW] Receiver advertised rwnd = 0 -> pausing data transmission
+[FLOW] Sending Zero Window Probe...
+[FLOW] Receiver advertised rwnd = 4000 -> resuming transmission
+[CONN] FIN -> ACK -> FIN -> ACK (TIME_WAIT -> CLOSED)
+Mode            : gbn
+Status          : OK
+File            : sample.bin (512000 bytes)
+Packets Sent    : 512 (Retransmissions: 0, FastRtx: 0, Timeouts: 0)
+Completion Time : 19.37 s
+Throughput      : 25.81 KiB/s | Goodput: 25.81 KiB/s
+Final EstRTT    : 0.2 ms | Final RTO: 25.0 ms
+Integrity       : MATCH
+
 
 ==================== B2: send sample.bin sr 0.05 0 20 0 ====================
 [CONN] SYN -> SYN-ACK -> ACK (ESTABLISHED)
@@ -2188,17 +2619,4 @@ Tahoe -> Completion Time: 25.02 s | Goodput: 19.99 KiB/s
 Comparison chart saved to tahoe_vs_reno.png
 
 
-==================== T9: receiver closed ====================
 
-
-Enter command: send sample.bin gbn 0 0 0 0
-[CONN] Sending SYN (attempt 1/5)... TIMEOUT
-[CONN] Sending SYN (attempt 5/5)... TIMEOUT -> Aborted.
-Mode            : gbn
-Status          : CONNECTION_ERROR
-File            : sample.bin (512000 bytes)
-Packets Sent    : 0 (Retransmissions: 0, FastRtx: 0, Timeouts: 5)
-Completion Time : 0.00 s
-Throughput      : - | Goodput: -
-Final EstRTT    : - | Final RTO: -
-Integrity       : -
